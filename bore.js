@@ -30,6 +30,13 @@
   /* the trust strip leaves the hero and becomes a solid band after the scene, so it never floats over the bore */
   if(strip&&strip!==cue&&strip!==h1){strip.classList.add('tstrip');sec.parentNode.insertBefore(strip,sec.nextSibling);}
   var pills=h1&&h1.parentNode.parentNode.querySelector(':scope > .nv');
+  var card=D.createElement('a');card.className='rcard';card.href='https://www.lucentscan.com/about/radiologists';
+  card.innerHTML='<span class="av"><img src="img/radiologist-1.jpg" alt=""><img src="img/radiologist-2.jpg" alt=""><img src="img/radiologist-3.jpg" alt=""></span><span class="rt"><b>Meet our radiologists</b><i>Board-certified &middot; Fellowship-trained &middot; Reading every scan</i></span>';
+  stk.appendChild(card);
+  /* steps jump to their part of the scene */
+  var TG=[0.27,0.52,0.8];
+  sts.forEach(function(el,i){el.setAttribute('role','button');el.tabIndex=0;function go(){var span=sec.offsetHeight-innerHeight;scrollTo({top:sec.offsetTop+span*TG[i],behavior:'smooth'});}
+    el.addEventListener('click',go);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
   var cv=D.createElement('canvas');cv.id='scn';cv.setAttribute('aria-hidden','true');D.body.insertBefore(cv,D.body.firstChild);
   var c=cv.getContext('2d');
   var bore=new Image();bore.src=zimg?zimg.getAttribute('src'):'img/tech-3t-mri.jpg';var BX=0.5,BY=0.536;
@@ -42,8 +49,15 @@
     cand=cand.slice(0,M);
     P=cand.map(function(a){var l=a[2];return{u:(a[0]+Math.random()*2)/N-0.5,v:(a[1]+Math.random()*2)/N-0.5,l:l,z:(Math.random()-0.5)*(0.25+0.55*l),
       d:Math.random(),ph:Math.random()*6.283,b:Math.min(3,Math.floor(l*l*4.2))};});
+    tint();
     P.sort(function(a,b){return a.b-b.b;});BK=[0,0,0,0,0];P.forEach(function(q){BK[q.b+1]++;});for(var k=1;k<5;k++)BK[k]+=BK[k-1];ready=true;};
   mri.src='img/mri-brain.jpg';
+  var TI=null;
+  function tint(){var w=mri.naturalWidth,h=mri.naturalHeight,o=D.createElement('canvas');o.width=w;o.height=h;var g=o.getContext('2d');g.drawImage(mri,0,0);
+    var id=g.getImageData(0,0,w,h),d=id.data,ST=[[0,0,0,0],[0.1,4,10,22],[0.35,38,66,112],[0.62,118,160,214],[0.85,214,228,246],[1,255,240,226]],LUT=[];
+    for(var v=0;v<256;v++){var x=v/255,i=1;while(i<ST.length-1&&x>ST[i][0])i++;var A=ST[i-1],B=ST[i],f=(x-A[0])/(B[0]-A[0]);LUT.push([lerp(A[1],B[1],f)|0,lerp(A[2],B[2],f)|0,lerp(A[3],B[3],f)|0]);}
+    for(var j=0;j<d.length;j+=4){var q=LUT[d[j]];d[j]=q[0];d[j+1]=q[1];d[j+2]=q[2];}
+    g.putImageData(id,0,0);TI=o;}
   var MO=[];for(var i=0;i<70;i++)MO.push({a:Math.random()*6.283,s:0.04+Math.random()*0.08,o:Math.random(),r:0.6+Math.random()*1.4});
   var mx=0,my=0,tmx=0,tmy=0;addEventListener('pointermove',function(e){tmx=e.clientX/innerWidth-0.5;tmy=e.clientY/innerHeight-0.5;},{passive:true});
   var BA=[0.25,0.48,0.72,0.95],COL=['205,222,255','214,228,255','228,238,255','244,248,255'];
@@ -103,28 +117,32 @@
         c.globalAlpha=sc*0.6;c.fillStyle=g3;c.fillRect(x0-S*0.2,sy2-0.5,S*1.4,1);}
       c.globalCompositeOperation='source-over';c.globalAlpha=1;}
     /* 4 · AI reconstruction: a resolving front sweeps down, leaving the real image */
-    if(rec>0&&mri.complete){c.save();c.beginPath();c.rect(x0,y0,S,fy-y0);c.clip();c.globalCompositeOperation='screen';c.globalAlpha=sm(p,0.46,0.5);c.drawImage(mri,x0,y0,S,S);c.restore();
+    if(rec>0&&mri.complete){c.save();c.beginPath();c.rect(x0,y0,S,fy-y0);c.clip();c.globalCompositeOperation='screen';c.globalAlpha=sm(p,0.46,0.5);c.drawImage(TI||mri,x0,y0,S,S);c.restore();
       if(rec<1){var fa=Math.sin(rec*Math.PI),g4=c.createLinearGradient(0,fy-26,0,fy);g4.addColorStop(0,'rgba(255,170,110,0)');g4.addColorStop(1,'rgba(255,170,110,'+(0.28*fa).toFixed(3)+')');
-        c.globalCompositeOperation='lighter';c.fillStyle=g4;c.fillRect(x0+S*0.04,fy-26,S*0.92,26);c.fillStyle='rgba(255,214,180,'+(0.85*fa).toFixed(3)+')';c.fillRect(x0+S*0.04,fy-0.6,S*0.92,1.2);c.globalCompositeOperation='source-over';}}
+        c.globalCompositeOperation='lighter';c.fillStyle=g4;c.fillRect(x0+S*0.04,fy-26,S*0.92,26);c.fillStyle='rgba(255,214,180,'+(0.85*fa).toFixed(3)+')';c.fillRect(x0+S*0.04,fy-0.6,S*0.92,1.2);c.globalCompositeOperation='source-over';
+        if(!m){var la=Math.min(1,fa*2.2),tx2=x0+S+14;c.globalAlpha=la;c.fillStyle='rgba(12,24,46,.85)';c.strokeStyle='rgba(255,176,112,.55)';c.lineWidth=1;c.beginPath();if(c.roundRect)c.roundRect(tx2,fy-12,158,24,12);else c.rect(tx2,fy-12,158,24);c.fill();c.stroke();
+          c.fillStyle='#FFB070';c.beginPath();c.arc(tx2+13,fy,3,0,6.283);c.fill();c.font='600 10px Inter,sans-serif';if('letterSpacing' in c)c.letterSpacing='1.8px';c.fillStyle='rgba(255,236,220,.95)';c.textBaseline='middle';c.fillText('AI RECONSTRUCTION',tx2+24,fy+0.5);c.textBaseline='alphabetic';if('letterSpacing' in c)c.letterSpacing='0px';c.globalAlpha=1;}}}
     /* 5 · the read: framing, hairlines and a radiologist's loupe */
     var rd=sm(p,0.62,0.7);
     if(rd>0&&mri.complete){var k=sm(p,0.64,0.98),u=0.16*Math.sin(k*4.2+0.3)+0.02*Math.sin(t*0.7),v=-0.16+0.3*k+0.015*Math.cos(t*0.6),lx=cx+u*S,ly=cy+v*S,RL=S*0.16*eo(rd),L=S*0.07*rd;
       c.strokeStyle='rgba(255,176,112,.9)';c.lineWidth=1.25;c.beginPath();
       [[x0,y0,1,1],[x0+S,y0,-1,1],[x0,y0+S,1,-1],[x0+S,y0+S,-1,-1]].forEach(function(k2){c.moveTo(k2[0],k2[1]+k2[3]*L);c.lineTo(k2[0],k2[1]);c.lineTo(k2[0]+k2[2]*L,k2[1]);});c.stroke();
       c.strokeStyle='rgba(200,215,240,'+(0.22*rd).toFixed(3)+')';c.lineWidth=1;c.setLineDash([2,5]);c.beginPath();c.moveTo(x0,ly);c.lineTo(lx-RL-6,ly);c.moveTo(lx+RL+6,ly);c.lineTo(x0+S,ly);c.moveTo(lx,y0);c.lineTo(lx,ly-RL-6);c.moveTo(lx,ly+RL+6);c.lineTo(lx,y0+S);c.stroke();c.setLineDash([]);
-      if(RL>2){var Z=1.9,src=mri.naturalWidth/S,sw=2*RL/Z*src,ix=(lx-x0)*src,iy=(ly-y0)*src;c.save();c.beginPath();c.arc(lx,ly,RL,0,6.283);c.clip();c.fillStyle='#0A1628';c.fillRect(lx-RL,ly-RL,2*RL,2*RL);
-        c.globalCompositeOperation='screen';c.globalAlpha=rd;c.drawImage(mri,ix-sw/2,iy-sw/2,sw,sw,lx-RL,ly-RL,2*RL,2*RL);c.restore();c.globalAlpha=1;
+      if(RL>2){c.imageSmoothingQuality='high';var Z=1.45,src=mri.naturalWidth/S,sw=2*RL/Z*src,ix=(lx-x0)*src,iy=(ly-y0)*src;c.save();c.beginPath();c.arc(lx,ly,RL,0,6.283);c.clip();c.fillStyle='#0A1628';c.fillRect(lx-RL,ly-RL,2*RL,2*RL);
+        c.globalCompositeOperation='screen';c.globalAlpha=rd;c.drawImage(TI||mri,ix-sw/2,iy-sw/2,sw,sw,lx-RL,ly-RL,2*RL,2*RL);c.globalCompositeOperation='source-over';c.strokeStyle='rgba(255,176,112,.5)';c.lineWidth=1;c.beginPath();c.moveTo(lx-RL*0.22,ly);c.lineTo(lx+RL*0.22,ly);c.moveTo(lx,ly-RL*0.22);c.lineTo(lx,ly+RL*0.22);c.stroke();c.restore();c.globalAlpha=1;
         c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=1.25;c.beginPath();c.arc(lx,ly,RL,0,6.283);c.stroke();
         c.strokeStyle='rgba(255,176,112,.55)';c.lineWidth=1;c.beginPath();c.arc(lx,ly,RL+6,-1.2,0.4);c.stroke();
         for(var tk=0;tk<12;tk++){var an=tk/12*6.283,r1=RL+(tk%3?3:6);c.beginPath();c.moveTo(lx+Math.cos(an)*(RL+1),ly+Math.sin(an)*(RL+1));c.lineTo(lx+Math.cos(an)*r1,ly+Math.sin(an)*r1);c.stroke();}}}
     /* labels over the visual */
     var hv=sm(p,0.14,0.22);if(hv>0){var st3=p<0.42?'01  SIGNAL':p<0.62?'02  RECONSTRUCTION':'03  READ';c.font='500 10px Inter,sans-serif';if('letterSpacing' in c)c.letterSpacing='2.5px';
-      c.fillStyle='rgba(255,176,112,'+(0.9*hv).toFixed(3)+')';c.fillText(st3,x0,y0-14);c.textAlign='right';c.fillStyle='rgba(200,215,240,'+(0.5*hv).toFixed(3)+')';if(!m)c.fillText('SAG  ·  T1',x0+S,y0-14);c.textAlign='left';if('letterSpacing' in c)c.letterSpacing='0px';}
+      c.fillStyle='rgba(255,176,112,'+(0.9*hv).toFixed(3)+')';c.fillText(st3,x0,y0-14);c.textAlign='right';c.fillStyle='rgba(200,215,240,'+(0.5*hv).toFixed(3)+')';if(!m)c.fillText(p<0.42?'FIELD  ·  3.0 T':'SAG  ·  T1',x0+S,y0-14);c.textAlign='left';if('letterSpacing' in c)c.letterSpacing='0px';}
     /* copy */
     /* once scrolling starts, their entrance animations stop holding the opacity */
     if(en>0.002){if(chip)sty(chip,'animation','none');if(pills)sty(pills,'animation','none');}
     if(chip)sty(chip,'opacity',(1-sm(en,0,0.1)).toFixed(3));if(pills)sty(pills,'opacity',(1-sm(en,0.02,0.18)).toFixed(3));if(cue)sty(cue,'opacity',(1-sm(en,0,0.08)).toFixed(3));
     fade(eb,sm(p,0.025,0.075),14);reveal(ws,sm(p,0.025,0.13));fade(stp,sm(p,0.06,0.13),20);
+    var ca2=sm(p,0.7,0.78)*(m?0:1);sty(card,'opacity',ca2.toFixed(3));sty(card,'visibility',ca2>0.01?'visible':'hidden');
+    sty(card,'left',(x0+S*0.5).toFixed(1)+'px');sty(card,'top',(y0+S*0.86).toFixed(1)+'px');sty(card,'transform','translate3d(0,'+((1-ca2)*16).toFixed(1)+'px,0)');
     var n=p<0.42?0:p<0.62?1:2;if(n!==on){on=n;sts.forEach(function(s,i){s.classList.toggle('on',i===n);});}
     var R=[[0.14,0.42],[0.42,0.62],[0.62,0.94]];bars.forEach(function(bb,i){sty(bb,'transform','scaleX('+sm(p,R[i][0],R[i][1]).toFixed(3)+')');});
     sty(cr,'opacity',sm(p,0.5,0.6).toFixed(3));
