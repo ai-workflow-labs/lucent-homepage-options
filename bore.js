@@ -75,10 +75,10 @@
     /* 1 · the bore: the hero photograph, flown into */
     /* g is one clock in scroll pixels: g0 at the top of the page, 0 when the section pins, then p.
        The dolly into the bore runs the whole way at one pace, so nothing speeds up at the pin. */
-    var k1=Math.pow(clamp((g-g0)/(0.06-g0),0,1),1.35),zoom=(1+0.012*Math.sin(t*0.45))*Math.exp(Math.log(3.4)*k1);
+    var k1=Math.pow(clamp((g-g0)/(0.06-g0),0,1),1.35),zoom=(1+0.012*Math.sin(t*0.45))*Math.exp(Math.log(1.75)*k1);
     var nav=sm(g,-0.085,0.035),gr;
     c.fillStyle='#0A1628';c.fillRect(0,0,W,Hh);
-    if(nav<1&&bore.complete&&bore.naturalWidth){var iw=bore.naturalWidth,ih=bore.naturalHeight,
+    if(bore.complete&&bore.naturalWidth){var iw=bore.naturalWidth,ih=bore.naturalHeight,
         s0=1.05*Math.max(2*ex/iw,2*(W-ex)/iw,ey/(BY*ih),(Hh-ey)/((1-BY)*ih)),s=s0*zoom,px=-mx*16*(1-k1),py=-my*10*(1-k1);
       var sx=(BX*iw*s-ex-px)/s,sy=(BY*ih*s-ey-py)/s;c.drawImage(bore,sx,sy,W/s,Hh/s,0,0,W,Hh);
       /* legibility veil for the hero copy, lifting as we scroll */
@@ -93,7 +93,11 @@
       /* signal motes drifting out of the bore */
       var mv=1-sm(g,-0.02,0.06);if(mv>0){c.fillStyle='rgb(255,200,170)';MO.forEach(function(q){var f=(t*q.s+q.o)%1,rr=S*(0.08+f*0.9)*(1+zoom*0.15);c.globalAlpha=mv*Math.sin(f*Math.PI)*0.55;c.fillRect(ex+Math.cos(q.a)*rr,ey+Math.sin(q.a)*rr*0.9,q.r,q.r);});}
       c.globalCompositeOperation='source-over';c.globalAlpha=1;
-      if(nav>0){c.fillStyle='rgba(10,22,40,'+nav.toFixed(3)+')';c.fillRect(0,0,W,Hh);}}
+      if(nav>0){c.fillStyle='rgba(10,22,40,'+(0.8*nav).toFixed(3)+')';c.fillRect(0,0,W,Hh);
+        /* a soft veil behind the section copy, the same shape as the hero's */
+        if(m){gr=c.createLinearGradient(0,0,0,Hh);gr.addColorStop(0,'rgba(10,22,40,.92)');gr.addColorStop(0.5,'rgba(10,22,40,.55)');gr.addColorStop(0.75,'rgba(10,22,40,0)');}
+        else{gr=c.createLinearGradient(0,0,W,0);gr.addColorStop(0,'rgba(10,22,40,.9)');gr.addColorStop(0.36,'rgba(10,22,40,.6)');gr.addColorStop(0.5,'rgba(10,22,40,0)');}
+        c.globalAlpha=nav;c.fillStyle=gr;c.fillRect(0,0,W,Hh);c.globalAlpha=1;}}
     /* 2 · inside the scan room: echo rings of the bore, ambient light */
     if(nav>0){c.globalAlpha=nav;var gr2=c.createRadialGradient(cx,cy,0,cx,cy,S*1.1);gr2.addColorStop(0,'rgba(70,120,210,.16)');gr2.addColorStop(1,'rgba(70,120,210,0)');c.fillStyle=gr2;c.fillRect(0,0,W,Hh);
       c.lineWidth=1;for(var ri=0;ri<4;ri++){var f=(t*0.05+ri/4)%1;c.strokeStyle='rgba(160,190,240,'+(0.07*Math.sin(f*Math.PI)*nav).toFixed(3)+')';c.beginPath();c.arc(cx,cy,S*(0.62+f*1.1),0,6.283);c.stroke();}
