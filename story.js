@@ -69,6 +69,19 @@
   /* ---------- scroll-linked pieces ---------- */
   var hero=D.getElementById('top'),zm=hero&&hero.querySelector('.zm'),hx=hero&&hero.querySelector('h1');
   hx=hx&&hx.parentNode;
+  /* Through the bore (desktop): hold the hero in place and dive into the scanner as you scroll */
+  var bore=!!(hero&&zm&&hx&&matchMedia('(min-width: 1024px)').matches),bx={};
+  if(bore){
+    var bst=D.createElement('div');bst.className='bst';
+    while(hero.firstChild)bst.appendChild(hero.firstChild);
+    hero.appendChild(bst);hero.classList.add('bore');
+    var hov=bst.querySelector('.hov'),lt=D.createElement('div');lt.className='blt';lt.setAttribute('aria-hidden','true');
+    if(hov)hov.parentNode.insertBefore(lt,hov.nextSibling);
+    var kids=[].slice.call(bst.children);
+    bx={hov:hov,lt:lt,rg:bst.querySelector('.rg'),chip:bst.querySelector(':scope > .nv.pop'),cw:hx.parentNode,cue:bst.querySelector(':scope > a[href="#quick"]'),strip:kids[kids.length-1]};
+  }
+  function sm(v,a,b){var t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);}
+  function op(el,v){if(el)el.style.opacity=v.toFixed(3);}
   var pxs=[].slice.call(D.querySelectorAll('.px')).map(function(el){return {el:el,box:el.parentNode,top:0,h:0};});
   var maxY=0;
   function measure(){
@@ -87,7 +100,15 @@
       last=y;
       bar.style.transform='scaleX('+(y/maxY).toFixed(4)+')';
       /* hero eases away: photo drifts and grows, words lift and soften; nothing goes blank */
-      if(hero){var hp=clamp(y/Math.max(1,hero.offsetHeight),0,1);
+      if(bore){
+        var R=Math.max(1,hero.offsetHeight-(vh-68)),p=clamp(y/R,0,1);
+        if(p>0&&bx.chip&&bx.chip.style.animation!=='none')bx.chip.style.animation='none';
+        zm.style.scale=(1+3.4*Math.pow(sm(p,0,1),1.5)).toFixed(4);
+        op(bx.rg,1-sm(p,0.04,0.22));op(bx.chip,1-sm(p,0.04,0.2));op(bx.cue,0.9*(1-sm(p,0,0.08)));
+        op(bx.strip,1-sm(p,0.12,0.34));op(bx.hov,1-0.55*sm(p,0.25,0.75));
+        bx.cw.style.translate='0 '+(-sm(p,0.2,0.62)*120).toFixed(1)+'px';op(bx.cw,1-sm(p,0.28,0.6));
+        bx.lt.style.opacity=(0.75*sm(p,0.3,0.9)).toFixed(3);bx.lt.style.scale=(0.7+1.8*sm(p,0.3,1)).toFixed(3);
+      }else if(hero){var hp=clamp(y/Math.max(1,hero.offsetHeight),0,1);
         if(zm){zm.style.translate='0 '+(hp*10).toFixed(2)+'%';zm.style.scale=(1+hp*0.08).toFixed(4);}
         if(hx){hx.style.translate='0 '+(-hp*90).toFixed(1)+'px';hx.style.opacity=(1-hp*0.65).toFixed(3);}}
       /* photo parallax inside framed images */
