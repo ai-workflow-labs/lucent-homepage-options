@@ -89,3 +89,24 @@ html.b11 .rcard .rt{display:flex;flex-direction:column;gap:3px}
 html.b11 .rcard b{font-size:14px;font-weight:600}
 html.b11 .rcard i{font-style:normal;font-size:11.5px;color:rgba(214,222,236,.72)}
 html.b11 .rcard:hover{box-shadow:0 0 0 1px rgba(255,176,112,.5),0 24px 48px -20px rgba(0,0,0,.7)}
+/* Lucent Prevent: painted backdrop and the coverage map */
+#scan .pv-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#scan .pv-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 62%;filter:grayscale(1) contrast(1.25) brightness(.92);transform:scale(1.04)}
+#scan .pv-bg i{position:absolute;inset:0}
+#scan .pv-tone{background:linear-gradient(120deg,#3A0712 0%,#9C1A22 38%,#E2472C 72%,#FF7A3D 100%);mix-blend-mode:multiply}
+#scan .pv-glow{background:radial-gradient(42% 46% at 63% 68%,rgba(255,150,95,.55),rgba(255,150,95,0) 70%),radial-gradient(60% 40% at 30% 20%,rgba(120,170,255,.10),rgba(120,170,255,0) 70%);mix-blend-mode:screen}
+#scan .pv-veil{background:linear-gradient(90deg,rgba(10,22,40,.94) 0%,rgba(10,22,40,.78) 30%,rgba(10,22,40,.15) 56%,rgba(10,22,40,0) 70%),linear-gradient(180deg,rgba(10,22,40,.4),rgba(10,22,40,0) 20%,rgba(10,22,40,0) 78%,rgba(10,22,40,.55))}
+#scan>div:not(.pv-bg){z-index:1}
+#scan .bmap{position:relative;padding:8px 0}
+#scan .bm-t{margin:0 0 22px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,226,210,.8)}
+#scan .bmap ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(14px,2.2vw,24px)}
+#scan .bmap li{display:flex;align-items:center;gap:10px;margin-left:var(--x);opacity:0;transform:translateX(18px);transition:opacity .7s ease var(--d),transform .9s cubic-bezier(.2,.7,.2,1) var(--d)}
+#scan.pv-in .bmap li{opacity:1;transform:none}
+#scan .bmap .pt{flex:none;width:7px;height:7px;border-radius:50%;background:rgba(255,226,210,.7);transition:background .5s,box-shadow .5s}
+#scan .bmap .pt.e{width:5px;height:5px;background:rgba(255,226,210,.45)}
+#scan .bmap .ln{flex:none;width:clamp(48px,9vw,120px);height:1px;background:linear-gradient(90deg,rgba(255,226,210,.55),rgba(255,226,210,.18));transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1) calc(var(--d) + 200ms)}
+#scan.pv-in .bmap .ln{transform:scaleX(1)}
+#scan .bmap span{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,236,226,.82);white-space:nowrap;transition:color .5s;text-shadow:0 1px 14px rgba(40,4,14,.9),0 0 2px rgba(40,4,14,.6)}
+#scan .bmap li.on .pt:first-child{background:#FFB070;box-shadow:0 0 0 5px rgba(255,176,112,.18),0 0 18px rgba(255,150,90,.8)}
+#scan .bmap li.on span{color:#fff}
+@media (max-width:860px){#scan .pv-veil{background:linear-gradient(180deg,rgba(10,22,40,.92),rgba(10,22,40,.7) 55%,rgba(10,22,40,.5))}#scan .bmap li{margin-left:calc(var(--x) * .4)}#scan .bmap span{white-space:normal}}
