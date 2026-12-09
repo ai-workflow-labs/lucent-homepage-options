@@ -11,7 +11,7 @@ Add `?motion=1` to the address to see the animations on a computer that is set t
 | Path | What it is |
 |---|---|
 | `index.html` | The whole page: markup, styles and the small scripts for the menus and the "How it works" tabs |
-| `story.css`, `story.js` | The story layer: the "Through the bore" hero dive (desktop), smooth scrolling, staggered reveals, word-by-word headings, the hero easing away, photo parallax and the reading-progress line |
+| `story.css`, `story.js` | bore.js: the "Through the bore" scene (hero dives into the scanner, then 01 signal → 02 reconstruction → 03 read on one canvas). The story layer: smooth scrolling, staggered reveals, word-by-word headings, the hero easing away, photo parallax and the reading-progress line |
 | `img/` | Photos and the logo, all from the site's own image library |
 
 All links point to the live site, www.lucentscan.com.
