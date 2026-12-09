@@ -62,7 +62,7 @@
   var mx=0,my=0,tmx=0,tmy=0;addEventListener('pointermove',function(e){tmx=e.clientX/innerWidth-0.5;tmy=e.clientY/innerHeight-0.5;},{passive:true});
   var BA=[0.25,0.48,0.72,0.95],COL=['205,222,255','214,228,255','228,238,255','244,248,255'];
 
-  function draw(p,en,t,sr,stTop){
+  function draw(p,en,g,g0,t,sr,stTop){
     var W=innerWidth,Hh=innerHeight,m=mob();
     if(sr.bottom<0){sty(cv,'visibility','hidden');return;}sty(cv,'visibility','visible');
     var off=Math.min(0,stTop);sty(cv,'transform','translate3d(0,'+off.toFixed(1)+'px,0)');
@@ -73,9 +73,10 @@
     var hy=m?Hh*0.6:cy;
     var ey=lerp(hy,cy,sm(en,0.4,1)),ex=cx;
     /* 1 · the bore: the hero photograph, flown into */
-    /* g runs one continuous clock: -0.1 as the hero starts to leave, 0 when the section pins, then p */
-    var g=p+(en-1)*0.1,e1=sm(en,0,1),k1=sm(p,0,0.06),zoom=(1+0.012*Math.sin(t*0.45))*(1+0.6*sm(en,0.2,1))*Math.exp(Math.log(2.4)*Math.pow(k1,1.5));
-    var nav=sm(g,-0.03,0.05),gr;
+    /* g is one clock in scroll pixels: g0 at the top of the page, 0 when the section pins, then p.
+       The dolly into the bore runs the whole way at one pace, so nothing speeds up at the pin. */
+    var k1=Math.pow(clamp((g-g0)/(0.06-g0),0,1),1.35),zoom=(1+0.012*Math.sin(t*0.45))*Math.exp(Math.log(3.4)*k1);
+    var nav=sm(g,-0.085,0.035),gr;
     c.fillStyle='#0A1628';c.fillRect(0,0,W,Hh);
     if(nav<1&&bore.complete&&bore.naturalWidth){var iw=bore.naturalWidth,ih=bore.naturalHeight,
         s0=1.05*Math.max(2*ex/iw,2*(W-ex)/iw,ey/(BY*ih),(Hh-ey)/((1-BY)*ih)),s=s0*zoom,px=-mx*16*(1-k1),py=-my*10*(1-k1);
@@ -87,10 +88,10 @@
         c.fillStyle=gr;c.fillRect(0,0,W,Hh);c.globalAlpha=1;}
       gr=c.createRadialGradient(W/2,Hh/2,Math.min(W,Hh)*0.35,W/2,Hh/2,Math.max(W,Hh)*0.8);gr.addColorStop(0,'rgba(5,12,26,0)');gr.addColorStop(1,'rgba(5,12,26,'+(0.55*(1-k1)).toFixed(3)+')');c.fillStyle=gr;c.fillRect(0,0,W,Hh);
       /* breathing glow, and light passing through the bore */
-      var gl=0.16+0.06*Math.sin(t*1.3)+0.22*bump(p,0.005,0.03,0.06);c.globalCompositeOperation='lighter';
+      var gl=0.16+0.06*Math.sin(t*1.3)+0.22*bump(g,-0.03,0.01,0.05);c.globalCompositeOperation='lighter';
       gr=c.createRadialGradient(ex,ey,0,ex,ey,S*(0.5+3*k1));gr.addColorStop(0,'rgba(255,150,100,'+gl.toFixed(3)+')');gr.addColorStop(1,'rgba(255,150,100,0)');c.fillStyle=gr;c.fillRect(0,0,W,Hh);
       /* signal motes drifting out of the bore */
-      var mv=1-sm(p,0.02,0.08);if(mv>0){c.fillStyle='rgb(255,200,170)';MO.forEach(function(q){var f=(t*q.s+q.o)%1,rr=S*(0.08+f*0.9)*(1+zoom*0.15);c.globalAlpha=mv*Math.sin(f*Math.PI)*0.55;c.fillRect(ex+Math.cos(q.a)*rr,ey+Math.sin(q.a)*rr*0.9,q.r,q.r);});}
+      var mv=1-sm(g,-0.02,0.06);if(mv>0){c.fillStyle='rgb(255,200,170)';MO.forEach(function(q){var f=(t*q.s+q.o)%1,rr=S*(0.08+f*0.9)*(1+zoom*0.15);c.globalAlpha=mv*Math.sin(f*Math.PI)*0.55;c.fillRect(ex+Math.cos(q.a)*rr,ey+Math.sin(q.a)*rr*0.9,q.r,q.r);});}
       c.globalCompositeOperation='source-over';c.globalAlpha=1;
       if(nav>0){c.fillStyle='rgba(10,22,40,'+nav.toFixed(3)+')';c.fillRect(0,0,W,Hh);}}
     /* 2 · inside the scan room: echo rings of the bore, ambient light */
@@ -99,7 +100,7 @@
       c.globalAlpha=1;}
     var x0=cx-S/2,y0=cy-S/2;
     /* 3 · the signal cloud: streams out of the bore, turns in 3D, is scanned */
-    var w=sm(g,-0.05,0.16),fl=sm(p,0.42,0.56),pv=1-sm(p,0.56,0.64),rec=sm(p,0.46,0.6),fy=y0+S*rec;
+    var w=sm(g,-0.03,0.16),fl=sm(p,0.42,0.56),pv=1-sm(p,0.56,0.64),rec=sm(p,0.46,0.6),fy=y0+S*rec;
     if(ready&&w>0&&pv>0){
       var a=(lerp(-0.55,0.55,sm(p,0.14,0.42))+0.07*Math.sin(t*0.4)+mx*0.35)*(1-fl),ca=Math.cos(a),sa=Math.sin(a),dz=1-fl,jit=(1-fl)*S*0.004,
           scan=((t*0.32)%1.3)-0.65,sc=sm(p,0.16,0.22)*(1-sm(p,0.36,0.42)),hl=[];
@@ -112,7 +113,7 @@
           if(li<1){var e2=eo(clamp(li-0.1,0,1));lines.moveTo(lerp(ex,tx,e2),lerp(ey,ty,e2));lines.lineTo(X,Y);nl++;}
           else dots.rect(X,Y,sz,sz);
           if(sc>0&&Math.abs(q.v-scan)<0.018)hl.push(X,Y,sz);}
-        c.globalAlpha=BA[b]*pv;c.fillStyle='rgb('+COL[b]+')';c.fill(dots);if(nl){c.strokeStyle='rgba('+COL[b]+',.7)';c.lineWidth=0.8;c.stroke(lines);}}
+        c.globalAlpha=BA[b]*pv;c.fillStyle='rgb('+COL[b]+')';c.fill(dots);if(nl){c.strokeStyle='rgba('+COL[b]+',.32)';c.lineWidth=0.7;c.stroke(lines);}}
       if(hl.length){c.globalAlpha=sc*pv;c.fillStyle='rgb(255,168,110)';for(var h2=0;h2<hl.length;h2+=3)c.fillRect(hl[h2]-0.5,hl[h2+1]-0.5,hl[h2+2]+1.2,hl[h2+2]+1.2);
         var sy2=cy+scan*S,g3=c.createLinearGradient(x0-S*0.2,0,x0+S*1.2,0);g3.addColorStop(0,'rgba(255,150,90,0)');g3.addColorStop(0.5,'rgba(255,150,90,.5)');g3.addColorStop(1,'rgba(255,150,90,0)');
         c.globalAlpha=sc*0.6;c.fillStyle=g3;c.fillRect(x0-S*0.2,sy2-0.5,S*1.4,1);}
@@ -141,7 +142,7 @@
     /* once scrolling starts, their entrance animations stop holding the opacity */
     if(en>0.002){if(chip)sty(chip,'animation','none');if(pills)sty(pills,'animation','none');}
     if(chip)sty(chip,'opacity',(1-sm(en,0,0.1)).toFixed(3));if(pills)sty(pills,'opacity',(1-sm(en,0.02,0.18)).toFixed(3));if(cue)sty(cue,'opacity',(1-sm(en,0,0.08)).toFixed(3));
-    fade(eb,sm(g,-0.07,-0.03),14);fade(hd,sm(g,-0.07,-0.02),22);fade(stp,sm(g,-0.03,0.04),20);
+    fade(eb,sm(g,-0.06,-0.02),14);fade(hd,sm(g,-0.055,-0.012),22);fade(stp,sm(g,-0.03,0.035),20);
     var ca2=sm(p,0.7,0.78)*(m?0:1);sty(card,'opacity',ca2.toFixed(3));sty(card,'visibility',ca2>0.01?'visible':'hidden');
     sty(card,'transform','translate3d(0,'+((1-ca2)*12).toFixed(1)+'px,0)');
     var n=p<0.42?0:p<0.62?1:2;if(n!==on){on=n;sts.forEach(function(s,i){s.classList.toggle('on',i===n);});}
@@ -150,13 +151,13 @@
   }
 
   /* loop: p is progress through the pinned section, en is how far the hero has left */
-  var P0=0,EN=0,first=true,LT=0;
-  function raw(){var r=sec.getBoundingClientRect(),span=r.height-innerHeight;return [span>0?clamp(-r.top/span,0,1):0,clamp(1-r.top/innerHeight,0,1),r];}
-  function heroFx(en){if(!hUp)return;sty(hUp,'opacity',(1-sm(en,0.3,1)).toFixed(3));sty(hUp,'transform','translate3d(0,'+(-en*60).toFixed(1)+'px,0)');}
+  var P0=0,EN=0,G=0,first=true,LT=0;
+  function raw(){var r=sec.getBoundingClientRect(),span=Math.max(1,r.height-innerHeight);return [clamp(-r.top/span,0,1),clamp(1-r.top/innerHeight,0,1),r,clamp(-r.top/span,-innerHeight/span,1),-innerHeight/span];}
+  function heroFx(en){if(!hUp)return;sty(hUp,'opacity',(1-sm(en,0.12,0.72)).toFixed(3));sty(hUp,'transform','translate3d(0,'+(-en*60).toFixed(1)+'px,0)');}
   function tick(now){var t=now/1000,dt=LT?Math.min(0.1,Math.max(0.001,t-LT)):1/60;LT=t;var rw=raw(),k=first?1:1-Math.exp(-dt*9.5);first=false;
-    P0+=(rw[0]-P0)*k;EN+=(rw[1]-EN)*k;if(Math.abs(rw[0]-P0)<1e-4)P0=rw[0];if(Math.abs(rw[1]-EN)<1e-4)EN=rw[1];
+    P0+=(rw[0]-P0)*k;EN+=(rw[1]-EN)*k;G+=(rw[3]-G)*k;if(Math.abs(rw[0]-P0)<1e-4)P0=rw[0];if(Math.abs(rw[1]-EN)<1e-4)EN=rw[1];if(Math.abs(rw[3]-G)<1e-5)G=rw[3];
     if(rw[2].top<innerHeight*1.2)heroFx(EN);
-    draw(P0,EN,t,rw[2],stk.getBoundingClientRect().top);
+    draw(P0,EN,G,rw[4],t,rw[2],stk.getBoundingClientRect().top);
     requestAnimationFrame(tick);}
   requestAnimationFrame(tick);
 })();
