@@ -65,3 +65,6 @@ html.b11 #mri .ocredit{position:absolute;right:max(24px,calc((100vw - 1200px)/2)
  html.b11 #mri .st.on p{margin-top:5px}
  html.b11 #mri .ocredit{left:16px;right:16px;bottom:84px;text-align:left}
 }
+/* header: the full menu needs about 1340px; below that the menu button takes over, so
+   nothing runs into the logo or the buttons */
+@media (max-width:1340px){header nav.nv{display:none!important}header .mb{display:grid!important}}
