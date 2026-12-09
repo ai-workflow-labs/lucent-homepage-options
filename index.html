@@ -1505,10 +1505,11 @@ var base=document.createElement('style');base.textContent=`
 `;document.head.appendChild(base);
 
 S.add('hero',[
-/* ---------- 1. Through the bore. Scroll flies into the light of the bore until it fills the screen ---------- */
+/* ---------- 1. Through the bore. The photo eases gently into the bore as the page scrolls; nothing is ever hidden ---------- */
 {n:'Through the bore',tone:'stone',css:`
-.hero-v1{height:190vh}
-.hero-v1 .st{position:sticky;top:0;height:100vh;overflow:hidden;background:#0B1220;color:var(--on)}
+.hero-v1{height:100vh}
+.hero-v1 .bf{position:absolute;left:0;right:0;bottom:0;height:55%;opacity:0;pointer-events:none;will-change:opacity}
+.hero-v1 .st{position:relative;height:100vh;overflow:hidden;background:#0B1220;color:var(--on)}
 .hero-v1 .bi{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform;opacity:0;transition:opacity 1.6s var(--ease)}
 .hero-v1 .bi.ld{opacity:1}
 .hero-v1 .vl{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,32,.92) 0%,rgba(11,18,32,.7) 34%,rgba(11,18,32,.18) 62%,rgba(11,18,32,0) 80%),linear-gradient(0deg,rgba(11,18,32,.55),rgba(11,18,32,0) 34%);will-change:opacity}
@@ -1524,7 +1525,7 @@ S.add('hero',[
  .hero-v1 .vl{background:linear-gradient(0deg,rgba(11,18,32,.97) 0%,rgba(11,18,32,.9) 52%,rgba(11,18,32,.25) 78%,rgba(11,18,32,.45) 100%)}
  .hero-v1 .cp{position:relative;inset:auto;padding:calc(var(--hh) + 30vh) 0 20px}.hero-v1 .fl{display:none}
  .hero-v1 .hx-card{position:relative;left:auto;right:auto;bottom:auto;margin:0 var(--pad) 28px;max-width:none}.hero-v1 .hx-cue{display:none}}
-`,html:function(C,H){return '<div class="st"><img class="bi" src="img/site/tech-3t-mri.jpg" alt="" width="1280" height="960" fetchpriority="high"><div class="vl"></div><div class="fl"></div>'+
+`,html:function(C,H){return '<div class="st"><img class="bi" src="img/site/tech-3t-mri.jpg" alt="" width="1280" height="960" fetchpriority="high"><div class="vl"></div><div class="fl"></div><div class="bf"></div>'+
   '<div class="cp"><div class="wrap"><div class="tx">'+eb(C,H,1)+h1(C,H)+sub(C,H)+ctas(C,H)+ticks(C,H)+'</div></div></div>'+card(C,H,'',7)+cue(C,H)+'</div>';},
  init:function(root,A){var C=window.C,U=A.U,st=root.querySelector('.st'),bi=root.querySelector('.bi'),vl=root.querySelector('.vl'),fl=root.querySelector('.fl'),cp=root.querySelector('.cp'),cd=root.querySelector('.hx-card'),cu=root.querySelector('.hx-cue'),
    R=A.track(root),key='',box=null,t0=0,col='',mx=0,my=0;type(root,A,C);cueTo(root,A);
@@ -1533,20 +1534,20 @@ S.add('hero',[
      if(k!==key){key=k;var iw=1280,ih=960,BX=0.5,BY=0.536,ex=m?W*0.5:W*0.66,ey=m?Hh*0.3:Hh*0.5,
        s0=1.04*Math.max(2*ex/iw,2*(W-ex)/iw,ey/(BY*ih),(Hh-ey)/((1-BY)*ih));
        box={ex:ex,ey:ey,w:iw*s0,h:ih*s0,L:ex-BX*iw*s0,T:ey-BY*ih*s0,rb:103*s0};bi.style.width=box.w+'px';bi.style.height=box.h+'px';}
-     var p=A.RM?0:(m?U.clamp(F.y/Math.max(1,R.h),0,1)*0.35:A.stick(R)),e=U.eio(U.sm(p,0,0.9)),I=U.eo(U.clamp((F.t-t0)/2.4,0,1));
+     var p=A.RM?0:(m?U.clamp(F.y/Math.max(1,R.h),0,1)*0.35:U.clamp((F.y-R.top)/Math.max(1,F.vh),0,1)),e=U.eio(U.sm(p,0,0.9)),I=U.eo(U.clamp((F.t-t0)/2.4,0,1));
      mx+=(F.mx-mx)*0.05;my+=(F.my-my)*0.05;var par=(1-e)*(m?0:1);
-     var z=(1+0.08*(1-I))*(1+0.01*Math.sin(F.t*0.4))*Math.exp(Math.log(7)*Math.pow(e,1.6)),
+     var z=(1+0.08*(1-I))*(1+0.01*Math.sin(F.t*0.4))*Math.exp(Math.log(1.22)*e),
        px=-mx*14*par,py=-my*9*par,x=box.ex-(box.ex-box.L)*z+px,y=box.ey-(box.ey-box.T)*z+py;
      U.sty(bi,'transform','translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+z.toFixed(4)+')');
-     U.sty(vl,'opacity',(1-U.sm(p,0.05,0.4)).toFixed(3));
+     U.sty(vl,'opacity',(1-0.35*U.sm(p,0.2,0.8)).toFixed(3));
      /* the light at the end of the bore opens until it becomes the page */
-     var fk=U.sm(p,0.42,0.97),R0=box.rb*z,Rf=U.lerp(R0*0.9,Math.hypot(W,Hh)*1.15,U.eio(fk)),nc=nextTone();
-     if(nc!==col){col=nc;fl.style.background='radial-gradient(circle,'+nc+' 0%,'+nc+' 62%,'+nc+'00 72%)';}
-     U.sty(fl,'opacity',U.sm(p,0.36,0.52).toFixed(3));
+     var fk=U.sm(p,0.3,1),R0=box.rb*z,Rf=U.lerp(R0*1.1,R0*2.6,U.eio(fk)),nc=nextTone();
+     if(nc!==col){col=nc;fl.style.background='radial-gradient(circle,rgba(255,236,222,.85) 0%,rgba(255,226,206,.35) 38%,rgba(255,226,206,0) 70%)';root.querySelector('.bf').style.background='linear-gradient(0deg,'+nc+' 0%,'+nc+'cc 30%,'+nc+'00 100%)';}
+     U.sty(fl,'opacity','0');U.sty(root.querySelector('.bf'),'opacity','0');
      U.sty(fl,'transform','translate3d('+(box.ex+px).toFixed(1)+'px,'+(box.ey+py).toFixed(1)+'px,0) scale('+(Rf/140).toFixed(3)+')');
-     var ca=m?1:1-U.sm(p,0.03,0.3);U.sty(cp,'opacity',ca.toFixed(3));U.sty(cp,'transform','translate3d(0,'+(m?0:-p*120).toFixed(1)+'px,0)');
-     U.sty(cd,'opacity',(m?1:1-U.sm(p,0.02,0.2)).toFixed(3));U.sty(cu,'opacity',(0.6*(1-U.sm(p,0,0.06))).toFixed(3));
-     root.__hdr=m?'dark':(fk<0.3?'dark':'light');});}},
+     var ca=1;U.sty(cp,'opacity',ca.toFixed(3));U.sty(cp,'transform','translate3d(0,'+(m?0:-p*60).toFixed(1)+'px,0)');
+     U.sty(cd,'opacity','1');U.sty(cu,'opacity',(0.6*(1-U.sm(p,0,0.06))).toFixed(3));
+     root.__hdr='dark';});}},
 
 /* ---------- 2. Daylight suite: warm paper, the skylight MRI suite in a tall frame, the scan card resting on it ---------- */
 {n:'Daylight suite (light)',tone:'paper',css:`
