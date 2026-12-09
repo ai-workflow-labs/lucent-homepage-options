@@ -42,7 +42,7 @@ html.b11 #top h1,html.b11 #mri .oh2{font-family:"Source Serif 4",Georgia,serif!i
 html.b11 #top h1{font-weight:300!important;color:#F5F2EC!important;letter-spacing:-.018em;line-height:1.06!important}
 html.b11 #top h1>span:nth-child(2){font-style:italic;color:#FFBE94}
 html.b11 main>section:not(#top):not(#mri),html.b11 body>section:not(#top):not(#mri),html.b11 footer{position:relative;z-index:2}
-html.b11 #mri{background:transparent;z-index:2;height:460vh}
+html.b11 #mri{background:transparent;z-index:2;height:340vh}
 html.b11 #mri .ostk{position:sticky;top:0;height:100vh;max-width:none;margin:0;padding:0;overflow:hidden}
 html.b11 #mri .tx{position:absolute;left:max(24px,calc((100vw - 1200px)/2));top:calc(68px + 9vh);width:min(430px,35vw)}
 html.b11 #mri .oeb,html.b11 #mri .steps{opacity:0}
@@ -68,3 +68,5 @@ html.b11 #mri .ocredit{position:absolute;right:max(24px,calc((100vw - 1200px)/2)
 /* header: the full menu needs about 1340px; below that the menu button takes over, so
    nothing runs into the logo or the buttons */
 @media (max-width:1340px){header nav.nv{display:none!important}header .mb{display:grid!important}}
+/* the trust strip, after the bore scene: a calm solid band */
+html.b11 .tstrip{position:relative;z-index:2;background:#0A1628!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-top:1px solid rgba(255,255,255,.08)!important;border-bottom:1px solid rgba(255,255,255,.08)}
