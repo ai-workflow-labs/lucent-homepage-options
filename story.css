@@ -21,7 +21,7 @@ html.st .px{animation:none!important;will-change:transform}
 #mri{position:relative;background:#0A1628;color:#fff}
 #mri .ostk{position:relative;max-width:1240px;margin:0 auto;padding:96px 24px}
 #mri .oeb{margin:0;display:flex;align-items:center;gap:14px;font:500 11.5px/1 Inter,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#FFB070}
-#mri .oh2{margin:20px 0 0;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:clamp(2.2rem,3.4vw,3.25rem);line-height:1.07;letter-spacing:-.02em;color:#F5F2EC}
+#mri .oh2{margin:20px 0 0;font-family:"Bricolage Grotesque","Inter",system-ui,sans-serif;font-weight:600;font-size:clamp(2.2rem,3.4vw,3.25rem);line-height:1.07;letter-spacing:-.02em;color:#F5F2EC}
 #mri .oh2 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
 #mri .oh2 .w>span{display:inline-block}
 #mri .steps{margin-top:44px;max-width:560px}
@@ -38,9 +38,9 @@ html.st .px{animation:none!important;will-change:transform}
 html.b11 body{background:#0A1628}
 html.b11 #top{background:transparent!important;z-index:2}
 html.b11 #top .zm,html.b11 #top .rg,html.b11 #top .hov{display:none!important}
-html.b11 #top h1,html.b11 #mri .oh2{font-family:"Source Serif 4",Georgia,serif!important}
-html.b11 #top h1{font-weight:450!important;color:#F5F2EC!important;letter-spacing:-.018em;line-height:1.06!important}
-html.b11 #top h1>span:nth-child(2){font-style:italic;color:#FFBE94}
+html.b11 #top h1,html.b11 #mri .oh2{font-family:"Bricolage Grotesque","Inter",system-ui,sans-serif!important}
+html.b11 #top h1{font-weight:600!important;color:#F5F2EC!important;letter-spacing:-.025em;line-height:1.04!important}
+html.b11 #top h1>span:nth-child(2){font-style:normal;color:#FFBE94}
 html.b11 main>section:not(#top):not(#mri),html.b11 body>section:not(#top):not(#mri),html.b11 footer{position:relative;z-index:2}
 html.b11 #mri{background:transparent;z-index:2;height:340vh}
 html.b11 #mri .ostk{position:sticky;top:0;height:100vh;max-width:none;margin:0;padding:0;overflow:hidden}
@@ -73,7 +73,7 @@ html.b11 .tstrip{position:relative;z-index:2;background:#0A1628!important;-webki
 /* hero copy lines up with the logo: same 1440px frame and 24px gutter as the header */
 #top > div:has(h1){max-width:1488px!important}
 /* section revamp: tighter heading, steps you can click, the radiologist card */
-html.b11 #mri .oh2{font-size:clamp(2rem,2.6vw,2.6rem);line-height:1.1}
+html.b11 #mri .oh2{font-size:clamp(2rem,2.6vw,2.6rem);line-height:1.08;letter-spacing:-.025em}
 html.b11 #mri .st{cursor:pointer;padding-left:16px;transition:background .4s}
 html.b11 #mri .st:before{content:"";position:absolute;left:0;top:22px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.22);transition:background .4s,box-shadow .4s}
 html.b11 #mri .st.on:before{background:#FFB070;box-shadow:0 0 0 4px rgba(255,176,112,.16)}
@@ -81,7 +81,7 @@ html.b11 #mri .st:hover h3{color:rgba(255,255,255,.75)}
 html.b11 #mri .st.on:hover h3{color:#fff}
 html.b11 #mri .st:focus-visible{outline:2px solid #FFB070;outline-offset:4px;border-radius:4px}
 .rcard{display:none}
-html.b11 .rcard{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:16px;background:rgba(12,24,46,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 48px -20px rgba(0,0,0,.7);color:#fff;text-decoration:none;opacity:0;visibility:hidden;white-space:nowrap}
+html.b11 .rcard{position:relative;z-index:3;margin-top:22px;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:16px;background:rgba(12,24,46,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 48px -20px rgba(0,0,0,.7);color:#fff;text-decoration:none;opacity:0;visibility:hidden}
 html.b11 .rcard .av{display:flex}
 html.b11 .rcard .av img{width:38px;height:38px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #0C182E}
 html.b11 .rcard .av img+img{margin-left:-10px}

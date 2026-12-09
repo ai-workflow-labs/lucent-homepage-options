@@ -24,7 +24,7 @@
   /* the hero pieces that move */
   var zimg=hero.querySelector('.zm img'),h1=hero.querySelector('h1'),hUp=h1&&h1.parentNode&&h1.parentNode.parentNode,
       chip=hero.querySelector(':scope > .nv.pop'),cue=hero.querySelector(':scope > a[href="#quick"]'),strip=hero.lastElementChild;
-  var stk=sec.querySelector('.ostk'),eb=sec.querySelector('.oeb'),ws=words(sec.querySelector('.oh2')),stp=sec.querySelector('.steps'),
+  var stk=sec.querySelector('.ostk'),eb=sec.querySelector('.oeb'),hd=sec.querySelector('.oh2'),stp=sec.querySelector('.steps'),
       sts=[].slice.call(sec.querySelectorAll('.st')),bars=sts.map(function(s){return s.querySelector('.bar');}),cr=sec.querySelector('.ocredit'),on=-1;
 
   /* the trust strip leaves the hero and becomes a solid band after the scene, so it never floats over the bore */
@@ -32,7 +32,7 @@
   var pills=h1&&h1.parentNode.parentNode.querySelector(':scope > .nv');
   var card=D.createElement('a');card.className='rcard';card.href='https://www.lucentscan.com/about/radiologists';
   card.innerHTML='<span class="av"><img src="img/radiologist-1.jpg" alt=""><img src="img/radiologist-2.jpg" alt=""><img src="img/radiologist-3.jpg" alt=""></span><span class="rt"><b>Meet our radiologists</b><i>Board-certified &middot; Fellowship-trained &middot; Reading every scan</i></span>';
-  stk.appendChild(card);
+  sec.querySelector('.tx').appendChild(card);
   /* steps jump to their part of the scene */
   var TG=[0.27,0.52,0.8];
   sts.forEach(function(el,i){el.setAttribute('role','button');el.tabIndex=0;function go(){var span=sec.offsetHeight-innerHeight;scrollTo({top:sec.offsetTop+span*TG[i],behavior:'smooth'});}
@@ -73,8 +73,9 @@
     var hy=m?Hh*0.6:cy;
     var ey=lerp(hy,cy,sm(en,0.4,1)),ex=cx;
     /* 1 · the bore: the hero photograph, flown into */
-    var e1=sm(en,0,1),k1=sm(p,0,0.06),zoom=(1+0.012*Math.sin(t*0.45))*(1+2*sm(en,0.2,1))*Math.exp(Math.log(5.8)*Math.pow(k1,1.5));
-    var nav=sm(p,0.02,0.07),gr;
+    /* g runs one continuous clock: -0.1 as the hero starts to leave, 0 when the section pins, then p */
+    var g=p+(en-1)*0.1,e1=sm(en,0,1),k1=sm(p,0,0.06),zoom=(1+0.012*Math.sin(t*0.45))*(1+0.6*sm(en,0.2,1))*Math.exp(Math.log(2.4)*Math.pow(k1,1.5));
+    var nav=sm(g,-0.03,0.05),gr;
     c.fillStyle='#0A1628';c.fillRect(0,0,W,Hh);
     if(nav<1&&bore.complete&&bore.naturalWidth){var iw=bore.naturalWidth,ih=bore.naturalHeight,
         s0=1.05*Math.max(2*ex/iw,2*(W-ex)/iw,ey/(BY*ih),(Hh-ey)/((1-BY)*ih)),s=s0*zoom,px=-mx*16*(1-k1),py=-my*10*(1-k1);
@@ -98,7 +99,7 @@
       c.globalAlpha=1;}
     var x0=cx-S/2,y0=cy-S/2;
     /* 3 · the signal cloud: streams out of the bore, turns in 3D, is scanned */
-    var w=sm(p,0.04,0.22),fl=sm(p,0.42,0.56),pv=1-sm(p,0.56,0.64),rec=sm(p,0.46,0.6),fy=y0+S*rec;
+    var w=sm(g,-0.05,0.16),fl=sm(p,0.42,0.56),pv=1-sm(p,0.56,0.64),rec=sm(p,0.46,0.6),fy=y0+S*rec;
     if(ready&&w>0&&pv>0){
       var a=(lerp(-0.55,0.55,sm(p,0.14,0.42))+0.07*Math.sin(t*0.4)+mx*0.35)*(1-fl),ca=Math.cos(a),sa=Math.sin(a),dz=1-fl,jit=(1-fl)*S*0.004,
           scan=((t*0.32)%1.3)-0.65,sc=sm(p,0.16,0.22)*(1-sm(p,0.36,0.42)),hl=[];
@@ -134,15 +135,15 @@
         c.strokeStyle='rgba(255,176,112,.55)';c.lineWidth=1;c.beginPath();c.arc(lx,ly,RL+6,-1.2,0.4);c.stroke();
         for(var tk=0;tk<12;tk++){var an=tk/12*6.283,r1=RL+(tk%3?3:6);c.beginPath();c.moveTo(lx+Math.cos(an)*(RL+1),ly+Math.sin(an)*(RL+1));c.lineTo(lx+Math.cos(an)*r1,ly+Math.sin(an)*r1);c.stroke();}}}
     /* labels over the visual */
-    var hv=sm(p,0.14,0.22);if(hv>0){var st3=p<0.42?'01  SIGNAL':p<0.62?'02  RECONSTRUCTION':'03  READ';c.font='500 10px Inter,sans-serif';if('letterSpacing' in c)c.letterSpacing='2.5px';
+    var hv=sm(p,0.08,0.14);if(hv>0){var st3=p<0.42?'01  SIGNAL':p<0.62?'02  RECONSTRUCTION':'03  READ';c.font='500 10px Inter,sans-serif';if('letterSpacing' in c)c.letterSpacing='2.5px';
       c.fillStyle='rgba(255,176,112,'+(0.9*hv).toFixed(3)+')';c.fillText(st3,x0,y0-14);c.textAlign='right';c.fillStyle='rgba(200,215,240,'+(0.5*hv).toFixed(3)+')';if(!m)c.fillText(p<0.42?'FIELD  ·  3.0 T':'SAG  ·  T1',x0+S,y0-14);c.textAlign='left';if('letterSpacing' in c)c.letterSpacing='0px';}
     /* copy */
     /* once scrolling starts, their entrance animations stop holding the opacity */
     if(en>0.002){if(chip)sty(chip,'animation','none');if(pills)sty(pills,'animation','none');}
     if(chip)sty(chip,'opacity',(1-sm(en,0,0.1)).toFixed(3));if(pills)sty(pills,'opacity',(1-sm(en,0.02,0.18)).toFixed(3));if(cue)sty(cue,'opacity',(1-sm(en,0,0.08)).toFixed(3));
-    fade(eb,sm(p,0.025,0.075),14);reveal(ws,sm(p,0.025,0.13));fade(stp,sm(p,0.06,0.13),20);
+    fade(eb,sm(g,-0.07,-0.03),14);fade(hd,sm(g,-0.07,-0.02),22);fade(stp,sm(g,-0.03,0.04),20);
     var ca2=sm(p,0.7,0.78)*(m?0:1);sty(card,'opacity',ca2.toFixed(3));sty(card,'visibility',ca2>0.01?'visible':'hidden');
-    sty(card,'left',(x0+S*0.5).toFixed(1)+'px');sty(card,'top',(y0+S*0.86).toFixed(1)+'px');sty(card,'transform','translate3d(0,'+((1-ca2)*16).toFixed(1)+'px,0)');
+    sty(card,'transform','translate3d(0,'+((1-ca2)*12).toFixed(1)+'px,0)');
     var n=p<0.42?0:p<0.62?1:2;if(n!==on){on=n;sts.forEach(function(s,i){s.classList.toggle('on',i===n);});}
     var R=[[0.14,0.42],[0.42,0.62],[0.62,0.94]];bars.forEach(function(bb,i){sty(bb,'transform','scaleX('+sm(p,R[i][0],R[i][1]).toFixed(3)+')');});
     sty(cr,'opacity',sm(p,0.5,0.6).toFixed(3));
