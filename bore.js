@@ -106,12 +106,12 @@
     /* 3 · the signal cloud: streams out of the bore, turns in 3D, is scanned */
     var w=sm(g,-0.03,0.16),fl=sm(p,0.42,0.56),pv=1-sm(p,0.56,0.64),rec=sm(p,0.46,0.6),fy=y0+S*rec;
     if(ready&&w>0&&pv>0){
-      var a=(lerp(-0.55,0.55,sm(p,0.14,0.42))+0.07*Math.sin(t*0.4)+mx*0.35)*(1-fl),ca=Math.cos(a),sa=Math.sin(a),dz=1-fl,jit=(1-fl)*S*0.004,
+      var a=(lerp(-0.55,0.55,sm(p,0.14,0.42))+0.07*Math.sin(t*0.4)+mx*0.35)*(1-fl),ca=Math.cos(a),sa=Math.sin(a),dz=1-fl,fx=(1-fl)*S*0.008*Math.sin(t*0.35),fy0=(1-fl)*S*0.006*Math.cos(t*0.28),
           scan=((t*0.32)%1.3)-0.65,sc=sm(p,0.16,0.22)*(1-sm(p,0.36,0.42)),hl=[];
       c.globalCompositeOperation='lighter';
       for(var b=0;b<4;b++){var dots=new Path2D(),lines=new Path2D(),nl=0;
         for(var i=BK[b];i<BK[b+1];i++){var q=P[i],li=clamp((w-q.d*0.55)/0.45,0,1);if(li<=0)continue;
-          var z=q.z*dz,xr=q.u*ca+z*sa,zr=-q.u*sa+z*ca,f2=2.4/(2.4-zr),tx=cx+xr*S*f2+Math.sin(t*1.3+q.ph)*jit,ty=cy+q.v*S*f2+Math.cos(t*1.1+q.ph)*jit;
+          var z=q.z*dz,xr=q.u*ca+z*sa,zr=-q.u*sa+z*ca,f2=2.4/(2.4-zr),tx=cx+xr*S*f2+fx,ty=cy+q.v*S*f2+fy0;
           if(rec>0&&ty<fy-2)continue;
           var e=eo(li),X=lerp(ex,tx,e),Y=lerp(ey,ty,e),sz=(0.5+q.l*1.1)*(0.4+0.6*e);
           if(li<1){var e2=eo(clamp(li-0.1,0,1));lines.moveTo(lerp(ex,tx,e2),lerp(ey,ty,e2));lines.lineTo(X,Y);nl++;}
@@ -158,7 +158,7 @@
   var P0=0,EN=0,G=0,first=true,LT=0;
   function raw(){var r=sec.getBoundingClientRect(),span=Math.max(1,r.height-innerHeight);return [clamp(-r.top/span,0,1),clamp(1-r.top/innerHeight,0,1),r,clamp(-r.top/span,-innerHeight/span,1),-innerHeight/span];}
   function heroFx(en){if(!hUp)return;sty(hUp,'opacity',(1-sm(en,0.3,0.8)).toFixed(3));sty(hUp,'transform','translate3d(0,'+(-en*60).toFixed(1)+'px,0)');}
-  function tick(now){var t=now/1000,dt=LT?Math.min(0.1,Math.max(0.001,t-LT)):1/60;LT=t;var rw=raw(),k=first?1:1-Math.exp(-dt*9.5);first=false;
+  function tick(now){var t=now/1000,dt=LT?Math.min(0.1,Math.max(0.001,t-LT)):1/60;LT=t;var rw=raw(),k=first?1:1-Math.exp(-dt*5.5);first=false;
     P0+=(rw[0]-P0)*k;EN+=(rw[1]-EN)*k;G+=(rw[3]-G)*k;if(Math.abs(rw[0]-P0)<1e-4)P0=rw[0];if(Math.abs(rw[1]-EN)<1e-4)EN=rw[1];if(Math.abs(rw[3]-G)<1e-5)G=rw[3];
     if(rw[2].top<innerHeight*1.2)heroFx(EN);
     draw(P0,EN,G,rw[4],t,rw[2],stk.getBoundingClientRect().top);
