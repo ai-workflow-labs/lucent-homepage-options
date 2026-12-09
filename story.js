@@ -1,6 +1,6 @@
 /* Story layer for the Lucent homepage preview.
    Smooth wheel scrolling, staggered reveals, word-by-word headings, a gentle hero
-   exit, image parallax, a reading-progress line and a chapter rail.
+   exit, image parallax and a reading-progress line.
    ?motion=1 forces motion on a computer set to reduce motion; ?smooth=0 turns off
    the wheel smoothing. */
 (function(){
@@ -28,9 +28,6 @@
   var ch=secs.filter(function(s){return LBL[s.id];}).map(function(s){return {el:s,id:s.id,dark:lum(s)<0.4,top:0,h:0};});
   var all=secs.map(function(s){return {el:s,dark:lum(s)<0.4,top:0,h:0};});
 
-  var rail=D.createElement('nav');rail.className='cr';rail.setAttribute('aria-label','Page chapters');
-  rail.innerHTML=ch.map(function(c){return '<a href="#'+c.id+'"><span>'+LBL[c.id]+'</span><i></i></a>';}).join('');
-  D.body.appendChild(rail);var links=[].slice.call(rail.querySelectorAll('a'));
   var bar=D.createElement('div');bar.className='sp';bar.setAttribute('aria-hidden','true');D.body.appendChild(bar);
 
   /* ---------- headings: word by word ---------- */
@@ -83,7 +80,7 @@
   measure();addEventListener('load',measure);setTimeout(measure,1500);
   if(window.ResizeObserver)new ResizeObserver(function(){measure();}).observe(D.body);
 
-  var last=-1,act=-1,dk=null;
+  var last=-1;
   function frame(){
     var y=scrollY;
     if(y!==last){
@@ -95,13 +92,6 @@
         if(hx){hx.style.translate='0 '+(-hp*90).toFixed(1)+'px';hx.style.opacity=(1-hp*0.65).toFixed(3);}}
       /* photo parallax inside framed images */
       pxs.forEach(function(p){if(p.top+p.h<y-50||p.top>y+vh+50)return;var q=clamp((y+vh-p.top)/(vh+p.h),0,1);p.el.style.transform='translate3d(0,'+((q-0.5)*12).toFixed(2)+'%,0) scale(1.14)';});
-      /* chapter rail */
-      var mid=y+vh*0.45,a=-1;
-      ch.forEach(function(c,i){if(mid>=c.top)a=i;});
-      if(a!==act){act=a;links.forEach(function(l,i){l.classList.toggle('act',i===a);if(i===a)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current');});}
-      var ry=y+vh*0.5,under=null;all.forEach(function(c){if(ry>=c.top&&ry<c.top+c.h)under=c;});
-      var d=under?under.dark:true;if(d!==dk){dk=d;rail.classList.toggle('dk',d);}
-      rail.classList.toggle('on',y>vh*0.35);
     }
     requestAnimationFrame(frame);
   }
