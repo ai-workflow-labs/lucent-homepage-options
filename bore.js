@@ -43,7 +43,7 @@
   /* the brain image becomes a point cloud, brighter tissue gets more points */
   var mri=new Image(),P=[],BK=[],ready=false;
   mri.onload=function(){var N=360,o=D.createElement('canvas');o.width=o.height=N;var g=o.getContext('2d');g.drawImage(mri,0,0,N,N);
-    var d=g.getImageData(0,0,N,N).data,cand=[],M=mob()?4200:9000;
+    var d=g.getImageData(0,0,N,N).data,cand=[],M=mob()?3600:6500;
     for(var y=0;y<N;y+=2)for(var x=0;x<N;x+=2){var l=d[(y*N+x)*4]/255;if(l>0.1&&Math.random()<l*l*1.25)cand.push([x,y,l]);}
     for(var i=cand.length-1;i>0;i--){var j=Math.random()*(i+1)|0,tm=cand[i];cand[i]=cand[j];cand[j]=tm;}
     cand=cand.slice(0,M);
@@ -104,20 +104,19 @@
       c.globalAlpha=1;}
     var x0=cx-S/2,y0=cy-S/2;
     /* 3 · the signal cloud: streams out of the bore, turns in 3D, is scanned */
-    var w=sm(g,-0.03,0.16),fl=sm(p,0.42,0.56),pv=1-sm(p,0.56,0.64),rec=sm(p,0.46,0.6),fy=y0+S*rec;
+    var w=sm(g,-0.05,0.18),fl=sm(p,0.42,0.56),pv=1-sm(p,0.56,0.64),rec=sm(p,0.46,0.6),fy=y0+S*rec;
     if(ready&&w>0&&pv>0){
       var a=(lerp(-0.55,0.55,sm(p,0.14,0.42))+0.07*Math.sin(t*0.4)+mx*0.35)*(1-fl),ca=Math.cos(a),sa=Math.sin(a),dz=1-fl,fx=(1-fl)*S*0.008*Math.sin(t*0.35),fy0=(1-fl)*S*0.006*Math.cos(t*0.28),
           scan=((t*0.32)%1.3)-0.65,sc=sm(p,0.16,0.22)*(1-sm(p,0.36,0.42)),hl=[];
       c.globalCompositeOperation='lighter';
-      for(var b=0;b<4;b++){var dots=new Path2D(),lines=new Path2D(),nl=0;
+      for(var b=0;b<4;b++){var dots=new Path2D();
         for(var i=BK[b];i<BK[b+1];i++){var q=P[i],li=clamp((w-q.d*0.55)/0.45,0,1);if(li<=0)continue;
           var z=q.z*dz,xr=q.u*ca+z*sa,zr=-q.u*sa+z*ca,f2=2.4/(2.4-zr),tx=cx+xr*S*f2+fx,ty=cy+q.v*S*f2+fy0;
           if(rec>0&&ty<fy-2)continue;
-          var e=eo(li),X=lerp(ex,tx,e),Y=lerp(ey,ty,e),sz=(0.5+q.l*1.1)*(0.4+0.6*e);
-          if(li<1){var e2=eo(clamp(li-0.1,0,1));lines.moveTo(lerp(ex,tx,e2),lerp(ey,ty,e2));lines.lineTo(X,Y);nl++;}
-          else dots.rect(X,Y,sz,sz);
+          var e=eo(li),sp=0.82+0.18*e,X=cx+(tx-cx)*sp,Y=cy+(ty-cy)*sp,sz=(0.5+q.l*1.1)*e;
+          if(sz>0.15)dots.rect(X,Y,sz,sz);
           if(sc>0&&Math.abs(q.v-scan)<0.018)hl.push(X,Y,sz);}
-        c.globalAlpha=BA[b]*pv;c.fillStyle='rgb('+COL[b]+')';c.fill(dots);if(nl){c.strokeStyle='rgba('+COL[b]+',.32)';c.lineWidth=0.7;c.stroke(lines);}}
+        c.globalAlpha=BA[b]*pv*sm(w,0,0.6);c.fillStyle='rgb('+COL[b]+')';c.fill(dots);}
       if(hl.length){c.globalAlpha=sc*pv;c.fillStyle='rgb(255,168,110)';for(var h2=0;h2<hl.length;h2+=3)c.fillRect(hl[h2]-0.5,hl[h2+1]-0.5,hl[h2+2]+1.2,hl[h2+2]+1.2);
         var sy2=cy+scan*S,g3=c.createLinearGradient(x0-S*0.2,0,x0+S*1.2,0);g3.addColorStop(0,'rgba(255,150,90,0)');g3.addColorStop(0.5,'rgba(255,150,90,.5)');g3.addColorStop(1,'rgba(255,150,90,0)');
         c.globalAlpha=sc*0.6;c.fillStyle=g3;c.fillRect(x0-S*0.2,sy2-0.5,S*1.4,1);}
