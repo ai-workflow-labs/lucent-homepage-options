@@ -79,6 +79,14 @@
     if(hov)hov.parentNode.insertBefore(lt,hov.nextSibling);
     var kids=[].slice.call(bst.children);
     bx={hov:hov,lt:lt,rg:bst.querySelector('.rg'),chip:bst.querySelector(':scope > .nv.pop'),cw:hx.parentNode,cue:bst.querySelector(':scope > a[href="#quick"]'),strip:kids[kids.length-1]};
+    /* inside the bore: the three points play one after another */
+    var mri=D.getElementById('mri'),mst=mri&&mri.querySelector('.mst');
+    if(mst){
+      var dk=D.createElement('div');dk.className='bdk';dk.setAttribute('aria-hidden','true');
+      bst.appendChild(dk);bst.appendChild(mst);mri.style.display='none';
+      var mh=mst.querySelector('h2');io.unobserve(mh);
+      bx.dk=dk;bx.mst=mst;bx.mh=mh;bx.pts=[].map.call(mst.querySelectorAll('.mp'),function(li){io.unobserve(li);li.classList.add('in');return {li:li,bar:li.querySelector('.bar i')};});
+    }
   }
   function sm(v,a,b){var t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);}
   function op(el,v){if(el)el.style.opacity=v.toFixed(3);}
@@ -103,11 +111,20 @@
       if(bore){
         var R=Math.max(1,hero.offsetHeight-(vh-68)),p=clamp(y/R,0,1);
         if(p>0&&bx.chip&&bx.chip.style.animation!=='none')bx.chip.style.animation='none';
-        zm.style.scale=(1+3.4*Math.pow(sm(p,0,1),1.5)).toFixed(4);
-        op(bx.rg,1-sm(p,0.04,0.22));op(bx.chip,1-sm(p,0.04,0.2));op(bx.cue,0.9*(1-sm(p,0,0.08)));
-        op(bx.strip,1-sm(p,0.12,0.34));op(bx.hov,1-0.55*sm(p,0.25,0.75));
-        bx.cw.style.translate='0 '+(-sm(p,0.2,0.62)*120).toFixed(1)+'px';op(bx.cw,1-sm(p,0.28,0.6));
-        bx.lt.style.opacity=(0.75*sm(p,0.3,0.9)).toFixed(3);bx.lt.style.scale=(0.7+1.8*sm(p,0.3,1)).toFixed(3);
+        /* 1. fly into the bore */
+        zm.style.scale=(1+3.4*Math.pow(sm(p,0,0.34),1.4)).toFixed(4);
+        op(bx.rg,1-sm(p,0.02,0.1));op(bx.chip,1-sm(p,0.02,0.1));op(bx.cue,0.9*(1-sm(p,0,0.04)));
+        op(bx.strip,1-sm(p,0.04,0.14));op(bx.hov,1-0.55*sm(p,0.1,0.3));
+        bx.cw.style.translate='0 '+(-sm(p,0.06,0.24)*120).toFixed(1)+'px';op(bx.cw,1-sm(p,0.08,0.22));
+        bx.lt.style.opacity=(0.75*sm(p,0.12,0.34)).toFixed(3);bx.lt.style.scale=(0.7+1.8*sm(p,0.12,0.4)).toFixed(3);
+        /* 2. inside: the heading, then three points one by one */
+        if(bx.mst){
+          op(bx.dk,0.86*sm(p,0.22,0.34));op(bx.mst,sm(p,0.26,0.34));
+          bx.mh.classList.toggle('hin',p>0.27);
+          bx.pts.forEach(function(o,i){var a=0.36+i*0.165,k=sm(p,a-0.03,a+0.06);
+            o.li.style.opacity=(0.22+0.78*k).toFixed(3);o.li.style.translate='0 '+((1-k)*26).toFixed(1)+'px';
+            o.bar.style.transform='scaleX('+sm(p,a,a+0.15).toFixed(3)+')';});
+        }
       }else if(hero){var hp=clamp(y/Math.max(1,hero.offsetHeight),0,1);
         if(zm){zm.style.translate='0 '+(hp*10).toFixed(2)+'%';zm.style.scale=(1+hp*0.08).toFixed(4);}
         if(hx){hx.style.translate='0 '+(-hp*90).toFixed(1)+'px';hx.style.opacity=(1-hp*0.65).toFixed(3);}}
