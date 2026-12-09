@@ -74,8 +74,8 @@ html.b11 .tstrip{position:relative;z-index:2;background:#0A1628!important;-webki
 #top > div:has(h1){max-width:1488px!important}
 /* section revamp: tighter heading, steps you can click, the radiologist card */
 html.b11 #mri .oh2{font-size:clamp(2rem,2.6vw,2.6rem);line-height:1.08;letter-spacing:-.025em}
-html.b11 #mri .st{cursor:pointer;padding-left:16px;transition:background .4s}
-html.b11 #mri .st:before{content:"";position:absolute;left:0;top:22px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.22);transition:background .4s,box-shadow .4s}
+html.b11 #mri .st{cursor:pointer;padding-left:0;transition:background .4s}
+html.b11 #mri .st:before{display:none;content:"";position:absolute;left:0;top:22px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.22);transition:background .4s,box-shadow .4s}
 html.b11 #mri .st.on:before{background:#FFB070;box-shadow:0 0 0 4px rgba(255,176,112,.16)}
 html.b11 #mri .st:hover h3{color:rgba(255,255,255,.75)}
 html.b11 #mri .st.on:hover h3{color:#fff}
@@ -89,3 +89,5 @@ html.b11 .rcard .rt{display:flex;flex-direction:column;gap:3px}
 html.b11 .rcard b{font-size:14px;font-weight:600}
 html.b11 .rcard i{font-style:normal;font-size:11.5px;color:rgba(214,222,236,.72)}
 html.b11 .rcard:hover{box-shadow:0 0 0 1px rgba(255,176,112,.5),0 24px 48px -20px rgba(0,0,0,.7)}
+
+#mri .st h3,html.b11 #mri .st h3{margin-top:0}
