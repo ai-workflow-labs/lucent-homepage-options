@@ -4,13 +4,14 @@ A standalone preview of the new Lucent Medical Imaging homepage design. It is on
 
 Live preview: https://ai-workflow-labs.github.io/lucent-homepage-options/
 
-Add `?motion=1` to the address to see the animations on a computer that is set to reduce motion.
+Add `?motion=1` to the address to see the animations on a computer that is set to reduce motion. Add `?smooth=0` to turn off the smoothed mouse-wheel scrolling.
 
 ## Files
 
 | Path | What it is |
 |---|---|
 | `index.html` | The whole page: markup, styles and the small scripts for the menus and the "How it works" tabs |
+| `story.css`, `story.js` | The story layer: smooth scrolling, staggered reveals, word-by-word headings, the hero easing away, photo parallax, the reading-progress line and the chapter rail |
 | `img/` | Photos and the logo, all from the site's own image library |
 
 All links point to the live site, www.lucentscan.com.
