@@ -328,3 +328,40 @@ html.b11 #top .nv.pop{left:69%!important;top:13%!important}
 #about .ab-card dd a:hover{text-decoration-color:oklch(0.72 0.18 50)}
 @media (max-width:960px){#about .ab-wrap{grid-template-columns:1fr;padding:68px 20px}#about .ab-links{margin-top:0}}
 @media (max-width:560px){#about .ab-card dl>div{grid-column:1/-1}#about .ab-card dl>.r{border-left:0}#about .ab-cost{align-items:flex-start;padding:16px}#about .ab-links a{flex:1 1 100%;justify-content:space-between}}
+
+/* location: facts and a real map in one card */
+#visit-us .vs-wrap{max-width:1240px;margin:0 auto;padding:48px 24px}
+#visit-us .vs-card{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);overflow:hidden;border-radius:30px;background:#fff;border:1px solid #E6E1D8;box-shadow:0 44px 80px -60px rgba(14,27,51,.5)}
+#visit-us .vs-info{padding:36px 38px;display:flex;flex-direction:column}
+#visit-us .vs-eye{margin:0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:oklch(0.55 0.17 45)}
+#visit-us h2{margin:12px 0 0;font-size:clamp(2rem,3vw,2.65rem);line-height:1.1;color:#0E1B33}
+#visit-us h2>span[style]{display:block}
+#visit-us .vs-lead{margin:12px 0 0;font-size:15px;line-height:1.65;color:#4B5567}
+#visit-us p{overflow-wrap:break-word}
+#visit-us .vs-two{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid #EEEAE3;border-bottom:1px solid #EEEAE3}
+#visit-us .vs-two>div,#visit-us .vs-hrow{display:flex;gap:14px;align-items:flex-start}
+#visit-us .vs-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#F3F1ED;color:#0E1B33}
+#visit-us .vs-info p b{display:block;margin-bottom:3px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6B7385}
+#visit-us .vs-two p,#visit-us .vs-hrow p{margin:0;font-size:15px;font-weight:600;line-height:1.5;color:#0E1B33}
+#visit-us .vs-info small{display:block;font-size:14px;font-weight:400;color:#4B5567}
+#visit-us .vs-two a{color:inherit}
+#visit-us .vs-two a:hover{color:oklch(0.55 0.17 45)}
+#visit-us .vs-hours{padding-top:20px}
+#visit-us .vs-week{margin-top:14px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding-bottom:16px}
+#visit-us .vs-week span{position:relative;display:grid;place-items:center;height:38px;border-radius:10px;background:#0E1B33;color:#fff;font-size:12px;font-weight:600}
+#visit-us .vs-week .off{background:none;color:#6B7385;border:1px dashed #CFC9BF}
+#visit-us .vs-week .today{box-shadow:0 0 0 2px #fff,0 0 0 4px oklch(0.72 0.18 50)}
+#visit-us .vs-week .today:after{content:"Today";position:absolute;left:50%;top:100%;margin-top:6px;transform:translateX(-50%);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:oklch(0.55 0.17 45)}
+#visit-us .vs-cta{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:10px}
+#visit-us .vs-cta a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-size:14.5px;font-weight:600}
+#visit-us .vs-go{background:linear-gradient(135deg,oklch(0.75 0.18 55),oklch(0.70 0.19 42));color:#0A1628}
+#visit-us .vs-call{border:1px solid #CFC9BF;color:#0E1B33;transition:border-color .3s}
+#visit-us .vs-call:hover{border-color:#0E1B33}
+#visit-us .vs-map{position:relative;min-height:440px;background:#E9EEF5}
+#visit-us .vs-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;filter:saturate(.85)}
+#visit-us .vs-map.live iframe{pointer-events:auto}
+#visit-us .vs-unlock{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:0 0 28px}
+#visit-us .vs-unlock span{padding:11px 20px;border-radius:999px;background:rgba(14,27,51,.88);color:#fff;font-size:13px;font-weight:600;box-shadow:0 18px 34px -18px rgba(14,27,51,.7)}
+#visit-us .vs-map.live .vs-unlock{display:none}
+@media (max-width:900px){#visit-us .vs-wrap{padding:56px 16px}#visit-us .vs-card{grid-template-columns:minmax(0,1fr)}#visit-us .vs-map{min-height:320px}}
+@media (max-width:560px){#visit-us .vs-info{padding:28px 20px}#visit-us .vs-two{grid-template-columns:1fr}#visit-us .vs-week{gap:4px}#visit-us .vs-week span{font-size:11px}#visit-us .vs-cta a{flex:1 1 100%}}
