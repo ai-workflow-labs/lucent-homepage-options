@@ -34,6 +34,22 @@
     else how.classList.add('hw-play');
   }
 
+  var faq=document.getElementById('faq');
+  if(faq){
+    var topics=[].slice.call(faq.querySelectorAll('.fq-topics button')),
+        asks=[].slice.call(faq.querySelectorAll('details'));
+    var topic=function(t){
+      topics.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-t')===t?'true':'false');});
+      var first=true;
+      asks.forEach(function(d){
+        var on=d.getAttribute('data-t')===t;
+        d.hidden=!on;d.open=on&&first;
+        if(on)first=false;
+      });
+    };
+    topics.forEach(function(b){b.addEventListener('click',function(){topic(b.getAttribute('data-t'));});});
+    faq.classList.add('fq-on');topic('cost');
+  }
   var num=document.querySelector('#scan [data-count]');
   if(num&&!still&&window.IntersectionObserver){
     var to=+num.getAttribute('data-count'),tail=num.getAttribute('data-tail')||'';
