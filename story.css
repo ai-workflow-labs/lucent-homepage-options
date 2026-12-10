@@ -40,7 +40,7 @@ html.b11 #top{background:transparent!important;z-index:2}
 html.b11 #top .zm,html.b11 #top .rg,html.b11 #top .hov{display:none!important}
 html.b11 #top h1,html.b11 #mri .oh2{font-family:"Bricolage Grotesque","Inter",system-ui,sans-serif!important}
 html.b11 #top h1{font-weight:600!important;color:#F5F2EC!important;letter-spacing:-.025em;line-height:1.04!important}
-html.b11 #top h1>span:nth-child(2){font-style:normal;width:fit-content;color:transparent;background:linear-gradient(110deg,oklch(0.75 0.18 55),oklch(0.82 0.16 70) 50%,oklch(0.72 0.19 42));-webkit-background-clip:text;background-clip:text}
+html.b11 #top h1>span:nth-child(2){font-style:normal;color:#FFBE94}
 html.b11 main>section:not(#top):not(#mri),html.b11 body>section:not(#top):not(#mri),html.b11 footer{position:relative;z-index:2}
 html.b11 #mri{background:transparent;z-index:2;height:340vh}
 html.b11 #mri .ostk{position:sticky;top:0;height:100vh;max-width:none;margin:0;padding:0;overflow:hidden}
@@ -282,3 +282,7 @@ html.b11 .rcard:hover{box-shadow:0 0 0 1px rgba(255,176,112,.5),0 24px 48px -20p
 #scan .pv-v dt{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff}
 #scan .pv-v dd{margin:4px 0 0;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 @media (max-width:960px){#scan .pv-wrap{padding:68px 20px 64px}#scan .pv-top{grid-template-columns:1fr}#scan .pv-note{left:12px;right:12px;bottom:auto;position:relative;max-width:none;margin-top:-34px}#scan .pv-stats{margin-top:28px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#scan .pv-stats>div{flex-direction:column;align-items:flex-start;gap:12px;padding:18px}}
+
+/* hero: the whole scanner sits on the right, the headline breaks into even lines beside it */
+#top h1>span:first-child{text-wrap:balance}
+html.b11 #top .nv.pop{left:69%!important;top:13%!important}

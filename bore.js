@@ -39,7 +39,13 @@
     el.addEventListener('click',go);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
   var cv=D.createElement('canvas');cv.id='scn';cv.setAttribute('aria-hidden','true');D.body.insertBefore(cv,D.body.firstChild);
   var c=cv.getContext('2d');
-  var bore=new Image();bore.src=zimg?zimg.getAttribute('src'):'img/hero-bore.jpg';var BX=0.5,BY=0.536;
+  var bore=new Image(),soft=null;bore.onload=function(){soft=feather(bore);};bore.src=zimg?zimg.getAttribute('src'):'img/tech-3t-mri.jpg';var BX=0.5,BY=0.536;
+  /* the photo's edges melt into the navy, so it can sit smaller than the screen */
+  function feather(img){var w=img.naturalWidth,h=img.naturalHeight,o=D.createElement('canvas');o.width=w;o.height=h;var g=o.getContext('2d');g.drawImage(img,0,0);
+    g.globalCompositeOperation='destination-out';
+    [[0,0,w*0.22,0,0,0,w*0.22,h],[w,0,w*0.9,0,w*0.9,0,w*0.1,h],[0,0,0,h*0.11,0,0,w,h*0.11],[0,h,0,h*0.88,0,h*0.88,w,h*0.12]].forEach(function(e){
+      var gr=g.createLinearGradient(e[0],e[1],e[2],e[3]);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(0.5,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(e[4],e[5],e[6],e[7]);});
+    return o;}
   /* the brain image becomes a point cloud, brighter tissue gets more points */
   var mri=new Image(),P=[],BK=[],ready=false;
   mri.onload=function(){var N=360,o=D.createElement('canvas');o.width=o.height=N;var g=o.getContext('2d');g.drawImage(mri,0,0,N,N);
@@ -71,7 +77,7 @@
     mx+=(tmx-mx)*0.05;my+=(tmy-my)*0.05;
     var cx=m?W*0.5:W*0.66,cy=m?Hh*0.71:68+(Hh-68)*0.53,S=m?Math.min(W*0.7,Hh*0.225):Math.min(W*0.4,(Hh-68)*0.74);
     var hy=m?Hh*0.6:cy;
-    var ey=lerp(hy,cy,sm(en,0.4,1)),ex=cx;
+    var ey=lerp(hy,cy,sm(en,0.4,1)),ex=lerp(m?W*0.5:W*0.69,cx,sm(en,0.4,1)),hx=m?W*0.5:W*0.69;
     /* 1 · the bore: the hero photograph, flown into */
     /* g is one clock in scroll pixels: g0 at the top of the page, 0 when the section pins, then p.
        The dolly into the bore runs the whole way at one pace, so nothing speeds up at the pin. */
@@ -79,21 +85,22 @@
     var nav=sm(g,-0.085,0.035),gr;
     c.fillStyle='#0A1628';c.fillRect(0,0,W,Hh);
     if(bore.complete&&bore.naturalWidth){var iw=bore.naturalWidth,ih=bore.naturalHeight,
-        s0=1.05*Math.max(2*ex/iw,2*(W-ex)/iw,ey/(BY*ih),(Hh-ey)/((1-BY)*ih)),s=s0*zoom,px=-mx*16*(1-k1),py=-my*10*(1-k1);
-      var sx=(BX*iw*s-ex-px)/s,sy=(BY*ih*s-ey-py)/s;c.drawImage(bore,sx,sy,W/s,Hh/s,0,0,W,Hh);
+        /* near is the close crop the flight ends from; s0 is the opening view with the whole scanner in it */
+        near=1.05*Math.max(2*cx/iw,2*(W-cx)/iw,hy/(BY*ih),(Hh-hy)/((1-BY)*ih)),
+        s0=m?W*1.2/900:1.03*Math.max((W-hx)/((1-BX)*iw),(Hh-hy)/((1-BY)*ih),(hy-68)/(BY*ih)),
+        s=s0*(1+0.012*Math.sin(t*0.45))*Math.pow(near*1.75/s0,k1),px=-mx*16*(1-k1),py=-my*10*(1-k1);
+      c.drawImage(soft||bore,ex+px-BX*iw*s,ey+py-BY*ih*s,iw*s,ih*s);
       /* legibility veil for the hero copy, lifting as we scroll */
       var vl=1;
       if(vl>0){c.globalAlpha=vl;if(m){gr=c.createLinearGradient(0,0,0,Hh);gr.addColorStop(0,'rgba(10,22,40,.9)');gr.addColorStop(0.55,'rgba(10,22,40,.72)');gr.addColorStop(1,'rgba(10,22,40,.35)');}
-        else{gr=c.createLinearGradient(0,0,W,0);gr.addColorStop(0,'rgba(10,22,40,.95)');gr.addColorStop(0.3,'rgba(10,22,40,.86)');gr.addColorStop(0.5,'rgba(10,22,40,.35)');gr.addColorStop(0.64,'rgba(10,22,40,0)');}
+        else{gr=c.createLinearGradient(0,0,W,0);gr.addColorStop(0,'rgba(10,22,40,.95)');gr.addColorStop(0.28,'rgba(10,22,40,.84)');gr.addColorStop(0.44,'rgba(10,22,40,.3)');gr.addColorStop(0.56,'rgba(10,22,40,0)');}
         c.fillStyle=gr;c.fillRect(0,0,W,Hh);c.globalAlpha=1;}
       gr=c.createRadialGradient(W/2,Hh/2,Math.min(W,Hh)*0.35,W/2,Hh/2,Math.max(W,Hh)*0.8);gr.addColorStop(0,'rgba(5,12,26,0)');gr.addColorStop(1,'rgba(5,12,26,'+(0.55*(1-k1)).toFixed(3)+')');c.fillStyle=gr;c.fillRect(0,0,W,Hh);
-      /* brand ultraviolet over the top of the hero, lifting as we fly in */
-      var uv=1-k1;if(uv>0){var ux=m?W*0.85:W*0.47,uy=m?Hh*0.16:Hh*0.08;c.globalCompositeOperation='screen';gr=c.createRadialGradient(ux,uy,0,ux,uy,Math.max(W,Hh)*0.46);gr.addColorStop(0,'rgba(92,48,168,'+(0.62*uv).toFixed(3)+')');gr.addColorStop(0.55,'rgba(92,48,168,'+(0.24*uv).toFixed(3)+')');gr.addColorStop(1,'rgba(92,48,168,0)');c.fillStyle=gr;c.fillRect(0,0,W,Hh);c.globalCompositeOperation='source-over';}
       /* breathing glow, and light passing through the bore */
       var gl=0.16+0.06*Math.sin(t*1.3)+0.22*bump(g,-0.03,0.01,0.05);c.globalCompositeOperation='lighter';
-      gr=c.createRadialGradient(ex,ey,0,ex,ey,S*(0.5+3*k1));gr.addColorStop(0,'rgba(255,152,72,'+gl.toFixed(3)+')');gr.addColorStop(1,'rgba(255,152,72,0)');c.fillStyle=gr;c.fillRect(0,0,W,Hh);
+      gr=c.createRadialGradient(ex,ey,0,ex,ey,S*(0.34+3.16*k1));gr.addColorStop(0,'rgba(255,150,100,'+gl.toFixed(3)+')');gr.addColorStop(1,'rgba(255,150,100,0)');c.fillStyle=gr;c.fillRect(0,0,W,Hh);
       /* signal motes drifting out of the bore */
-      var mv=1-sm(g,-0.02,0.06);if(mv>0){c.fillStyle='rgb(255,206,160)';MO.forEach(function(q){var f=(t*q.s+q.o)%1,rr=S*(0.08+f*0.9)*(1+zoom*0.15);c.globalAlpha=mv*Math.sin(f*Math.PI)*0.55;c.fillRect(ex+Math.cos(q.a)*rr,ey+Math.sin(q.a)*rr*0.9,q.r,q.r);});}
+      var mv=1-sm(g,-0.02,0.06);if(mv>0){c.fillStyle='rgb(255,200,170)';MO.forEach(function(q){var f=(t*q.s+q.o)%1,rr=S*(0.08+f*0.9)*(1+zoom*0.15);c.globalAlpha=mv*Math.sin(f*Math.PI)*0.55;c.fillRect(ex+Math.cos(q.a)*rr,ey+Math.sin(q.a)*rr*0.9,q.r,q.r);});}
       c.globalCompositeOperation='source-over';c.globalAlpha=1;
       if(nav>0){c.fillStyle='rgba(10,22,40,'+(0.8*nav).toFixed(3)+')';c.fillRect(0,0,W,Hh);
         /* a soft veil behind the section copy, the same shape as the hero's */
