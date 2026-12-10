@@ -13,7 +13,7 @@ html.st .px{animation:none!important;will-change:transform}
 .hin .wd>i{transform:none}
 
 /* reading progress under the header */
-.sp{position:fixed;left:0;right:0;top:68px;height:2px;z-index:31;pointer-events:none;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,oklch(0.75 0.18 55),oklch(0.70 0.19 42))}
+.sp{position:fixed;left:0;right:0;top:68px;height:2px;z-index:29;pointer-events:none;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,oklch(0.75 0.18 55),oklch(0.70 0.19 42))}
 
 /* Through the bore: one fixed canvas carries the hero and the MRI section, so they never cut.
    The hero is the scanner; scrolling flies into the bore, the scan streams out as a 3D signal
