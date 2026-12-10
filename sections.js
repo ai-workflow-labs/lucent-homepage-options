@@ -17,7 +17,13 @@
       shots.forEach(function(im,n){im.className=n===i?'on':'';});
     };
     lists.forEach(function(ol){
-      [].forEach.call(ol.children,function(li,n){li.querySelector('button').addEventListener('click',function(){i=n;paint();});});
+      [].forEach.call(ol.children,function(li,n){
+        var wait=0,pick=function(){if(i!==n){i=n;paint();}};
+        li.querySelector('button').addEventListener('click',pick);
+        /* a mouse resting on a step opens it; the short delay ignores a quick sweep past */
+        li.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')wait=setTimeout(pick,70);});
+        li.addEventListener('pointerleave',function(){clearTimeout(wait);});
+      });
     });
     how.addEventListener('click',function(e){if(e.target.closest('[data-pick]')){i=0;paint();}});
     /* the filling line is the clock: when it finishes, the next step opens */
