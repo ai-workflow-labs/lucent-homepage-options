@@ -116,3 +116,13 @@ html.b11 .rcard:hover{box-shadow:0 0 0 1px rgba(255,176,112,.5),0 24px 48px -20p
 #visit .ft-credit{margin:18px 0 0;text-align:center;font-size:12px;color:rgba(255,255,255,.5)}
 #visit .ft-credit a{font-weight:500;color:rgba(255,255,255,.7)}
 @media (max-width:960px){#visit .ft-top{grid-template-columns:1fr;gap:32px}#visit .ft-links{grid-template-columns:repeat(2,minmax(0,1fr))}#visit .ft-visit{grid-template-columns:1fr}}
+
+/* closing call to action: photo that sinks into the footer, scanner in the gap between copy and form */
+#cta .cta-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+#cta .cta-bg img{position:absolute;top:0;left:-12%;width:112%;max-width:none;height:100%;object-fit:cover;object-position:50% 82%}
+#cta .cta-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,40,.5) 0%,rgba(10,22,40,0) 24%,rgba(10,22,40,0) 68%,#0A1628 100%),linear-gradient(90deg,rgba(10,22,40,.94) 0%,rgba(10,22,40,.86) 26%,rgba(10,22,40,.18) 46%,rgba(10,22,40,.12) 64%,rgba(10,22,40,.5) 100%)}
+@media (min-width:961px){#cta > div:last-child{justify-content:space-between}#cta > div:last-child > div.rv{flex:0 1 480px!important}#cta .cta-form{flex:0 1 430px!important}}
+#cta .cta-form{box-shadow:0 40px 80px -30px rgba(0,0,0,.65)!important}
+#cta .cta-form input::placeholder{color:#8A93A5}
+#cta + footer > div[aria-hidden]{display:none}
+@media (max-width:960px){#cta .cta-bg{bottom:auto;height:520px}#cta .cta-bg img{left:0;width:100%;object-position:68% 60%}#cta .cta-bg:after{background:linear-gradient(180deg,rgba(10,22,40,.72) 0%,rgba(10,22,40,.6) 45%,rgba(10,22,40,.78) 75%,#0A1628 100%)}}
