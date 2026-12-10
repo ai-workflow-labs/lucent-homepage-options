@@ -91,3 +91,28 @@ html.b11 .rcard i{font-style:normal;font-size:11.5px;color:rgba(214,222,236,.72)
 html.b11 .rcard:hover{box-shadow:0 0 0 1px rgba(255,176,112,.5),0 24px 48px -20px rgba(0,0,0,.7)}
 
 #mri .st h3,html.b11 #mri .st h3{margin-top:0}
+
+/* footer */
+#visit .ft-top{display:grid;grid-template-columns:minmax(240px,1fr) 3fr;gap:48px}
+#visit .ft-brand img{height:44px;width:auto;display:block}
+#visit .ft-brand p{margin:18px 0 0;max-width:300px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.68)}
+#visit .ft-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+#visit h4.ft-h{margin:0 0 14px}
+#visit .ft-h{display:flex;align-items:center;gap:8px;font:700 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:oklch(0.74 0.17 52)}
+#visit ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+#visit ul a{display:inline-block;padding:4px 0;font-size:14px;color:rgba(255,255,255,.76);transition:color .2s}
+#visit ul a:hover{color:#fff}
+#visit .ft-visit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+#visit .ft-card{display:flex;flex-direction:column;gap:4px;padding:22px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);font-size:14px;color:rgba(255,255,255,.68);transition:border-color .25s,background .25s}
+#visit a.ft-card:hover{border-color:oklch(0.72 0.18 50 / .55);background:rgba(255,255,255,.06)}
+#visit .ft-card .ft-h{margin-bottom:10px}
+#visit .ft-card strong{font-size:18px;font-weight:600;color:#fff}
+#visit .ft-card em{margin-top:auto;padding-top:12px;font-style:normal;font-size:13px;font-weight:600;color:oklch(0.78 0.15 55)}
+#visit .ft-card dl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:0}
+#visit .ft-card dd{margin:0;text-align:right;color:#fff}
+#visit .ft-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:rgba(255,255,255,.6)}
+#visit .ft-base a{color:rgba(255,255,255,.72)}
+#visit .ft-base a:hover,#visit .ft-credit a:hover{color:#fff}
+#visit .ft-credit{margin:18px 0 0;text-align:center;font-size:12px;color:rgba(255,255,255,.5)}
+#visit .ft-credit a{font-weight:500;color:rgba(255,255,255,.7)}
+@media (max-width:960px){#visit .ft-top{grid-template-columns:1fr;gap:32px}#visit .ft-links{grid-template-columns:repeat(2,minmax(0,1fr))}#visit .ft-visit{grid-template-columns:1fr}}
