@@ -22,7 +22,7 @@
     if(/Costs\s*&\s*Coverage/i.test(t))s.id='costs';
     else if(/Why Lucent/i.test(t))s.id='why';
   });
-  LBL.costs='Costs';LBL.why='Why Lucent';
+  LBL.costs=LBL.quick='Costs';LBL.why='Why Lucent';
 
   function lum(el){var c=getComputedStyle(el).backgroundColor.match(/[\d.]+/g);if(!c||(c[3]!==undefined&&+c[3]===0))return 1;return (0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255;}
   var ch=secs.filter(function(s){return LBL[s.id];}).map(function(s){return {el:s,id:s.id,dark:lum(s)<0.4,top:0,h:0};});
