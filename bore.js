@@ -39,7 +39,7 @@
     el.addEventListener('click',go);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
   var cv=D.createElement('canvas');cv.id='scn';cv.setAttribute('aria-hidden','true');D.body.insertBefore(cv,D.body.firstChild);
   var c=cv.getContext('2d');
-  var bore=new Image();bore.src=zimg?zimg.getAttribute('src'):'img/tech-3t-mri.jpg';var BX=0.5,BY=0.536;
+  var bore=new Image();bore.src=zimg?zimg.getAttribute('src'):'img/hero-bore.jpg';var BX=0.5,BY=0.536;
   /* the brain image becomes a point cloud, brighter tissue gets more points */
   var mri=new Image(),P=[],BK=[],ready=false;
   mri.onload=function(){var N=360,o=D.createElement('canvas');o.width=o.height=N;var g=o.getContext('2d');g.drawImage(mri,0,0,N,N);
@@ -87,11 +87,13 @@
         else{gr=c.createLinearGradient(0,0,W,0);gr.addColorStop(0,'rgba(10,22,40,.95)');gr.addColorStop(0.3,'rgba(10,22,40,.86)');gr.addColorStop(0.5,'rgba(10,22,40,.35)');gr.addColorStop(0.64,'rgba(10,22,40,0)');}
         c.fillStyle=gr;c.fillRect(0,0,W,Hh);c.globalAlpha=1;}
       gr=c.createRadialGradient(W/2,Hh/2,Math.min(W,Hh)*0.35,W/2,Hh/2,Math.max(W,Hh)*0.8);gr.addColorStop(0,'rgba(5,12,26,0)');gr.addColorStop(1,'rgba(5,12,26,'+(0.55*(1-k1)).toFixed(3)+')');c.fillStyle=gr;c.fillRect(0,0,W,Hh);
+      /* brand ultraviolet over the top of the hero, lifting as we fly in */
+      var uv=1-k1;if(uv>0){var ux=m?W*0.85:W*0.47,uy=m?Hh*0.16:Hh*0.08;c.globalCompositeOperation='screen';gr=c.createRadialGradient(ux,uy,0,ux,uy,Math.max(W,Hh)*0.46);gr.addColorStop(0,'rgba(92,48,168,'+(0.62*uv).toFixed(3)+')');gr.addColorStop(0.55,'rgba(92,48,168,'+(0.24*uv).toFixed(3)+')');gr.addColorStop(1,'rgba(92,48,168,0)');c.fillStyle=gr;c.fillRect(0,0,W,Hh);c.globalCompositeOperation='source-over';}
       /* breathing glow, and light passing through the bore */
       var gl=0.16+0.06*Math.sin(t*1.3)+0.22*bump(g,-0.03,0.01,0.05);c.globalCompositeOperation='lighter';
-      gr=c.createRadialGradient(ex,ey,0,ex,ey,S*(0.5+3*k1));gr.addColorStop(0,'rgba(255,150,100,'+gl.toFixed(3)+')');gr.addColorStop(1,'rgba(255,150,100,0)');c.fillStyle=gr;c.fillRect(0,0,W,Hh);
+      gr=c.createRadialGradient(ex,ey,0,ex,ey,S*(0.5+3*k1));gr.addColorStop(0,'rgba(255,152,72,'+gl.toFixed(3)+')');gr.addColorStop(1,'rgba(255,152,72,0)');c.fillStyle=gr;c.fillRect(0,0,W,Hh);
       /* signal motes drifting out of the bore */
-      var mv=1-sm(g,-0.02,0.06);if(mv>0){c.fillStyle='rgb(255,200,170)';MO.forEach(function(q){var f=(t*q.s+q.o)%1,rr=S*(0.08+f*0.9)*(1+zoom*0.15);c.globalAlpha=mv*Math.sin(f*Math.PI)*0.55;c.fillRect(ex+Math.cos(q.a)*rr,ey+Math.sin(q.a)*rr*0.9,q.r,q.r);});}
+      var mv=1-sm(g,-0.02,0.06);if(mv>0){c.fillStyle='rgb(255,206,160)';MO.forEach(function(q){var f=(t*q.s+q.o)%1,rr=S*(0.08+f*0.9)*(1+zoom*0.15);c.globalAlpha=mv*Math.sin(f*Math.PI)*0.55;c.fillRect(ex+Math.cos(q.a)*rr,ey+Math.sin(q.a)*rr*0.9,q.r,q.r);});}
       c.globalCompositeOperation='source-over';c.globalAlpha=1;
       if(nav>0){c.fillStyle='rgba(10,22,40,'+(0.8*nav).toFixed(3)+')';c.fillRect(0,0,W,Hh);
         /* a soft veil behind the section copy, the same shape as the hero's */
