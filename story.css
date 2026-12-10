@@ -142,7 +142,11 @@ html.b11 .rcard:hover{box-shadow:0 0 0 1px rgba(255,176,112,.5),0 24px 48px -20p
 #bodyscan .bs-more{border:1px solid rgba(255,255,255,.25);color:#fff}
 #bodyscan .bs-fig{display:flex;align-items:center;justify-content:center;gap:28px}
 #bodyscan figure{margin:0;width:clamp(220px,calc((100vh - 220px) * 0.44),300px)}
-#bodyscan canvas{display:block;width:100%;aspect-ratio:400/910}
+#bodyscan .bs-frame{position:relative;aspect-ratio:380/900}
+#bodyscan .bs-frame img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+#bodyscan .bs-dim{opacity:.34}
+#bodyscan .bs-beam{position:absolute;left:-6%;right:-6%;top:0;height:2px;margin-top:-1px;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,#FFC496 50%,transparent)}
+#bodyscan .bs-beam:before{content:"";position:absolute;left:0;right:0;bottom:1px;height:60px;background:linear-gradient(180deg,transparent,rgba(255,150,90,.16));-webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
 #bodyscan figcaption{margin-top:12px;text-align:center;font-size:11.5px;color:rgba(255,255,255,.42)}
 #bodyscan .bs-regions{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
 #bodyscan .bs-regions li{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.28);transition:color .35s}
