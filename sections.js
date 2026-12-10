@@ -34,15 +34,6 @@
     else how.classList.add('hw-play');
   }
 
-  var visit=document.getElementById('visit-us');
-  if(visit){
-    /* ring today's day, by the clock in Glendale */
-    try{
-      var day=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',weekday:'short'}).format(new Date());
-      [].forEach.call(visit.querySelectorAll('.vs-week span'),function(d){if(d.textContent===day)d.classList.add('today');});
-    }catch(e){}
-  }
-
   var num=document.querySelector('#scan [data-count]');
   if(num&&!still&&window.IntersectionObserver){
     var to=+num.getAttribute('data-count'),tail=num.getAttribute('data-tail')||'';
