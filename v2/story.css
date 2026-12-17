@@ -513,3 +513,18 @@ html.st .ink .wd>i{transform:none;transition:none;opacity:.12;translate:0 .22em}
 /* brand: secondary actions on dark use the light accent, as in the client's Figma */
 a.ghost[style*="color: #fff"],a.ghost.bs-more,a.ph.nv{background:#C7D2E0!important;border-color:#C7D2E0!important;color:#10131F!important}
 a.ghost[style*="color: #fff"]:hover,a.ghost.bs-more:hover,a.ph.nv:hover{background:#F7F5F2!important;border-color:#F7F5F2!important;color:#10131F!important}
+
+/* client photos */
+#visit-us .vs-side{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);grid-template-rows:minmax(300px,1fr)}
+#visit-us .vs-side>*{grid-column:1/-1}
+#visit-us .vs-side>.vs-photo{grid-column:1;grid-row:1;width:100%;height:0;min-height:100%;object-fit:cover;object-position:46% 55%;display:block}
+#visit-us .vs-side>.vs-map{grid-column:2;grid-row:1}
+@media (max-width:640px){
+#visit-us .vs-side{display:flex}
+#visit-us .vs-side>.vs-photo{height:240px;min-height:0}
+}
+@media (min-width:641px){
+#visit-us .vs-side{grid-template-columns:minmax(0,.72fr) minmax(0,1fr)}
+#visit-us .vs-place{flex-wrap:wrap;row-gap:6px}
+#visit-us .vs-place>:nth-child(2){flex:1 1 130px;min-width:0}
+}
