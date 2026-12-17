@@ -1,0 +1,70 @@
+/* Small motion for How It Works (steps open in turn, photo follows) and Lucent Prevent (count up). */
+(function(){
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]motion=1/.test(location.search);
+
+  var how=document.getElementById('how');
+  if(how){
+    var lists=[].slice.call(how.querySelectorAll('ol[data-path]')),shots=[].slice.call(how.querySelectorAll('.hw-stage img')),
+        now=how.querySelector('.hw-now b'),i=0;
+    var paint=function(){
+      lists.forEach(function(ol){
+        [].forEach.call(ol.children,function(li,n){
+          li.className=n===i?'on':'';
+          li.querySelector('button').setAttribute('aria-expanded',still||n===i);
+          if(n===i&&!ol.hidden)now.textContent=li.querySelector('.hw-t').textContent;
+        });
+      });
+      shots.forEach(function(im,n){im.className=n===i?'on':'';});
+    };
+    lists.forEach(function(ol){
+      [].forEach.call(ol.children,function(li,n){
+        var wait=0,pick=function(){if(i!==n){i=n;paint();}};
+        li.querySelector('button').addEventListener('click',pick);
+        /* a mouse resting on a step opens it; the short delay ignores a quick sweep past */
+        li.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')wait=setTimeout(pick,70);});
+        li.addEventListener('pointerleave',function(){clearTimeout(wait);});
+      });
+    });
+    how.addEventListener('click',function(e){if(e.target.closest('[data-pick]')){i=0;paint();}});
+    /* the filling line is the clock: when it finishes, the next step opens */
+    how.addEventListener('animationend',function(e){if(e.target.classList.contains('hw-bar')){i=(i+1)%shots.length;paint();}});
+    if(still)how.classList.add('hw-still');
+    paint();
+    if(window.IntersectionObserver)new IntersectionObserver(function(es){how.classList.toggle('hw-play',es[es.length-1].isIntersecting);},{threshold:0.25}).observe(how.querySelector('.hw-wrap'));
+    else how.classList.add('hw-play');
+  }
+
+  var faq=document.getElementById('faq');
+  if(faq){
+    var topics=[].slice.call(faq.querySelectorAll('.fq-topics button')),
+        asks=[].slice.call(faq.querySelectorAll('details'));
+    var topic=function(t){
+      topics.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-t')===t?'true':'false');});
+      var first=true;
+      asks.forEach(function(d){
+        var on=d.getAttribute('data-t')===t;
+        d.hidden=!on;d.open=on&&first;
+        if(on)first=false;
+      });
+    };
+    topics.forEach(function(b){b.addEventListener('click',function(){topic(b.getAttribute('data-t'));});});
+    faq.classList.add('fq-on');topic('cost');
+  }
+  var num=document.querySelector('#scan [data-count]');
+  if(num&&!still&&window.IntersectionObserver){
+    var to=+num.getAttribute('data-count'),tail=num.getAttribute('data-tail')||'';
+    var io=new IntersectionObserver(function(es){
+      if(!es[es.length-1].isIntersecting)return;
+      io.disconnect();
+      var t0=0;
+      var step=function(now){
+        if(!t0)t0=now;
+        var q=Math.min(1,(now-t0)/1400);
+        num.textContent=Math.round(to*(1-Math.pow(1-q,3)))+tail;
+        if(q<1)requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    },{threshold:0.6});
+    io.observe(num);
+  }
+})();
