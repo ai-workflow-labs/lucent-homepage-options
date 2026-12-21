@@ -528,3 +528,5 @@ a.ghost[style*="color: #fff"]:hover,a.ghost.bs-more:hover,a.ph.nv:hover{backgrou
 #visit-us .vs-place{flex-wrap:wrap;row-gap:6px}
 #visit-us .vs-place>:nth-child(2){flex:1 1 130px;min-width:0}
 }
+/* trust strip on phones: one item per line, 3 Tesla MRI first */
+@media (max-width:640px){.tsi{flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:14px!important}.tsi>div{white-space:nowrap}}
