@@ -509,3 +509,5 @@ html.st .ink .wd>i{transform:none;transition:none;opacity:.12;translate:0 .22em}
 #bodyscan.bs-scrub .bs-meter{display:block;max-width:420px;margin-top:28px}
 #bodyscan.bs-scrub .bs-cta{margin-top:28px}
 }}
+/* trust strip on phones: one item per line, 3 Tesla MRI first */
+@media (max-width:640px){.tsi{flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:14px!important}.tsi>div{white-space:nowrap}}
