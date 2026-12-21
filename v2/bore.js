@@ -159,7 +159,7 @@
     sty(card,'transform','translate3d(0,'+((1-ca2)*12).toFixed(1)+'px,0)');
     var n=p<0.42?0:p<0.62?1:2;if(n!==on){on=n;sts.forEach(function(s,i){s.classList.toggle('on',i===n);});}
     var R=[[0.14,0.42],[0.42,0.62],[0.62,0.94]];bars.forEach(function(bb,i){sty(bb,'transform','scaleX('+sm(p,R[i][0],R[i][1]).toFixed(3)+')');});
-    sty(cr,'opacity',sm(p,0.5,0.6).toFixed(3));
+    if(cr)sty(cr,'opacity',sm(p,0.5,0.6).toFixed(3));
   }
 
   /* loop: p is progress through the pinned section, en is how far the hero has left */
